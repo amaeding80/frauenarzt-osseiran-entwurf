@@ -1,5 +1,5 @@
 # Entwurf Praxis Dr. Osseiran, Duisburg-Hochfeld
 
-Startseiten-Entwurf für die Frauenarztpraxis Dr. Ihsan Osseiran. Nur zur Ansicht, nicht indexiert.
+Startseiten-Entwurf und kurze Analyse für die Frauenarztpraxis Dr. Ihsan Osseiran in Duisburg-Hochfeld. Nur zur Ansicht, nicht indexiert.
 
-Links ohne Ziel (Impressum und Datenschutz) zeigen nur einen Vorschau-Hinweis. Die Termin-Anfrage auf der Startseite ist eine Vorschau und sendet nichts.
+Die Fotos stammen aus dem Google-Unternehmensprofil der Praxis. Die Texte sind Vorschläge. Die Terminvergabe auf der Startseite ist eine Demo und sendet nichts.

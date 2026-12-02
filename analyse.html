@@ -4,146 +4,56 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Ihre Praxis im Netz – kurzer Blick von außen</title>
-<style>
-/* Analyse – gleiche Farben und Schrift wie der Entwurf: warmes Weiß, Tintenbraun, gedecktes Terrakotta */
-@font-face { font-family: "Source Sans 3"; font-weight: 400 700; font-display: swap; src: url(schrift/source-sans-3.woff2) format("woff2"); }
-@font-face { font-family: "Source Serif 4"; font-weight: 600; font-display: swap; src: url(schrift/source-serif-4.woff2) format("woff2"); }
-:root { --grund: #FBF8F4; --text: #2B2623; --akzent: #8F4637; --flaeche: rgba(143,70,55,.07); --linie: rgba(43,38,35,.18); }
-* { box-sizing: border-box; }
-@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-body { margin: 0; background: var(--grund); color: var(--text); font: 18px/1.7 "Source Sans 3", Arial, sans-serif; }
-a { color: var(--akzent); text-underline-offset: 3px; }
-a:hover { color: var(--text); }
-a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-.skip { position: absolute; left: 16px; top: -80px; background: var(--text); color: var(--grund); padding: 12px 18px; border-radius: 3px; z-index: 10; }
-.skip:focus { top: 12px; color: var(--grund); }
-h1, h2, h3 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; line-height: 1.25; margin: 0 0 14px; }
-h1 { font-size: clamp(30px, 4vw, 42px); margin-top: 56px; }
-h2 { font-size: clamp(24px, 2.6vw, 29px); }
-p { margin: 0 0 16px; }
-.seite { max-width: 860px; margin: 0 auto; padding: 24px 32px 80px; }
-.kopf { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--linie); }
-.kopf a { min-height: 44px; display: inline-flex; align-items: center; }
-.einstieg { font-size: 21px; line-height: 1.6; }
-
-.ziele { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; margin: 36px 0 20px; }
-.ziele div { border-top: 1px solid var(--linie); padding-top: 18px; }
-.ziele b { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 20px; line-height: 1.3; margin-bottom: 8px; }
-.ziele p { margin: 0; }
-.kurz { margin: 8px 0 0; }
-
-.punkt { padding: 56px 0 8px; margin-top: 48px; border-top: 1px solid var(--linie); }
-.entwurf { margin: 24px 0 0; padding: 4px 0 4px 18px; border-left: 3px solid var(--akzent); }
-.quelle { font-size: 16px; opacity: .85; margin: 14px 0 0; }
-
-/* Sprechzeiten-Vergleich */
-.pruefer { margin-top: 24px; padding: 28px; background: var(--flaeche); border-radius: 6px; }
-.wahl-zeile { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; margin-bottom: 24px; }
-.wahl-zeile label { display: block; font-weight: 600; margin-bottom: 6px; }
-.wahl-zeile select { font: inherit; color: var(--text); padding: 10px 14px; min-height: 52px; min-width: 150px; border: 1px solid var(--text); border-radius: 4px; background: #fff; }
-.wahl-zeile button { font: inherit; font-weight: 600; padding: 10px 22px; min-height: 52px; border: 1px solid var(--text); border-radius: 4px; background: none; color: var(--text); cursor: pointer; }
-.wahl-zeile button:hover { background: var(--text); color: var(--grund); }
-.karten { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.karten div { padding: 16px 0 0; border-top: 3px solid var(--linie); }
-.karten div.auf { border-top-color: var(--akzent); }
-.karten small { display: block; font-size: 16px; opacity: .85; }
-.karten b { display: block; font-family: "Source Serif 4", Georgia, serif; font-size: 24px; line-height: 1.3; margin: 2px 0 4px; }
-#urteil { margin: 24px 0 0; font-weight: 600; font-size: 20px; }
-
-/* Anrufe-Auswahl */
-.anrufe { list-style: none; margin: 20px 0 0; padding: 0; }
-.anrufe li { border-top: 1px solid var(--linie); }
-.anrufe li:last-child { border-bottom: 1px solid var(--linie); }
-.anrufe label { display: flex; gap: 14px; align-items: center; padding: 14px 4px; min-height: 52px; cursor: pointer; }
-.anrufe input { width: 24px; height: 24px; accent-color: var(--akzent); flex: none; }
-.anrufe .wohin { margin-left: auto; font-size: 16px; font-weight: 600; flex: none; opacity: 0; transition: opacity .2s; text-align: right; }
-.anrufe input:checked ~ .wohin { opacity: 1; }
-.anrufe li.online input:checked ~ .wohin { color: var(--akzent); }
-.balken { display: flex; gap: 4px; margin: 24px 0 10px; }
-.balken i { flex: 1; height: 12px; background: var(--linie); border-radius: 2px; transition: background .25s; }
-.balken i.on { background: var(--akzent); }
-#anruf-urteil { margin: 0; font-weight: 600; font-size: 20px; }
-
-.schluss { border-top: 1px solid var(--linie); margin-top: 48px; padding-top: 40px; }
-.knoepfe { margin: 24px 0 28px; display: flex; flex-wrap: wrap; gap: 12px 16px; }
-.knoepfe a { display: inline-flex; align-items: center; gap: 6px; padding: 14px 26px; min-height: 52px; border-radius: 4px; text-decoration: none; font-weight: 600; }
-.k1 { background: var(--akzent); color: var(--grund) !important; }
-.k1:hover { background: var(--text); }
-.k2 { border: 1px solid var(--text); color: var(--text); }
-.k2:hover { background: var(--text); color: var(--grund); }
-.fuss { font-size: 16px; opacity: .85; margin-top: 40px; }
-img, picture { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-user-drag: none; }
-
-@media (max-width: 700px) {
-  .seite { padding: 16px 20px 64px; }
-  .ziele, .karten { grid-template-columns: 1fr; }
-  .ziele div { margin-bottom: 20px; }
-  .karten div { margin-bottom: 8px; }
-  .pruefer { padding: 20px 16px; }
-  .wahl-zeile > div { flex: 1 1 100%; }
-  .wahl-zeile select { width: 100%; }
-  .anrufe label { flex-wrap: wrap; }
-  .anrufe .wohin { margin-left: 38px; flex-basis: calc(100% - 38px); text-align: left; }
-  .knoepfe a { width: 100%; justify-content: center; }
-}
-
-/* Termin-Fenster */
-#termin { border: 0; border-radius: 8px; padding: 0; width: 460px; max-width: calc(100vw - 24px); background: var(--grund); color: var(--text); box-shadow: 0 20px 60px rgba(0,0,0,.4); }
-#termin::backdrop { background: rgba(43,38,35,.6); }
-#termin .t-kopf { border-bottom: 1px solid var(--linie); padding: 18px 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-#termin .t-kopf b { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: 21px; }
-#termin .t-kopf span { font-size: 16px; opacity: .85; }
-#termin .t-inhalt { padding: 20px 24px 8px; }
-#termin label.slot { display: flex; gap: 12px; align-items: center; padding: 12px 14px; min-height: 52px; border: 1px solid var(--linie); border-radius: 4px; margin-bottom: 8px; cursor: pointer; background: #fff; }
-#termin label.slot:hover { border-color: var(--text); }
-#termin input[type=radio] { accent-color: var(--akzent); width: 22px; height: 22px; margin: 0; }
-#termin .feld { display: block; margin-bottom: 14px; }
-#termin .feld span { display: block; font-weight: 600; margin-bottom: 4px; }
-#termin .feld input { width: 100%; font: inherit; padding: 12px 14px; min-height: 52px; border: 1px solid var(--text); border-radius: 4px; background: #fff; color: var(--text); }
-#termin .gewaehlt { background: var(--flaeche); padding: 10px 14px; border-radius: 4px; margin: 0 0 16px; }
-#termin .t-fuss { display: flex; justify-content: space-between; align-items: center; padding: 8px 24px 22px; }
-#termin .t-fuss button { font: inherit; cursor: pointer; }
-#termin .zurueck { background: none; border: 0; padding: 12px 4px; min-height: 48px; text-decoration: underline; text-underline-offset: 3px; color: var(--text); }
-#termin .weiter { background: var(--akzent); color: var(--grund); border: 0; border-radius: 4px; padding: 12px 22px; min-height: 52px; font-weight: 600; }
-#termin .weiter:hover { background: var(--text); }
-#termin .fehler { color: var(--text); font-weight: 600; min-height: 24px; margin: 0; }
-#termin .klein { font-size: 16px; opacity: .85; }
-#termin .t2, #termin .t3 { display: none; }
-</style>
+<title>Was Patientinnen heute finden – Praxis Dr. Osseiran</title>
+<link rel="stylesheet" href="css/seite.css">
 </head>
 <body>
-<a href="#inhalt" class="skip">Zum Inhalt springen</a>
-<div class="seite">
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
-<div class="kopf"><span>Praxis Dr. Osseiran, Duisburg</span> <a href="index.html">Zum Entwurf</a></div>
-
-<main id="inhalt">
-<h1>Ihre Praxis im Netz, kurz von außen angesehen</h1>
-<p class="einstieg">Ich habe mir angesehen, was Patientinnen heute finden, wenn sie nach Ihrer Praxis suchen, und was sie dabei am Telefon landen lässt. Alles unten stammt aus öffentlichen Angaben. Zwei Dinge sollte eine eigene Webseite leisten.</p>
-
-<div class="ziele">
-  <div><b>Ein guter Eindruck, bevor man die Tür öffnet</b><p>Man sieht, wie die Praxis ist, wann sie offen hat und was einen erwartet. Man weiß: Hier bin ich richtig.</p></div>
-  <div><b>Ein Ablauf, der den Empfang entlastet</b><p>Termine lassen sich auch online anfragen. Weniger Anrufe am Tag, mehr Zeit für die Patientinnen im Raum und für das, was nur der Empfang kann.</p></div>
+<div class="lese">
+<header class="oben">
+  <a class="name" href="index.html">Praxis Dr. Osseiran</a>
+  <p class="oben-rechts">
+    <a href="index.html">Zum Entwurf</a>
+    <button type="button" id="darstellung-auf" aria-expanded="false" aria-controls="darstellung-feld">Darstellung</button>
+  </p>
+</header>
+<div id="darstellung-feld" hidden>
+  <button type="button" id="schrift-plus">Schrift größer</button>
+  <button type="button" id="schrift-minus">Schrift kleiner</button>
+  <button type="button" id="kontrast">Starker Kontrast</button>
+  <button type="button" id="bewegung">Weniger Bewegung</button>
 </div>
 
-<p class="kurz">Lieber gleich sprechen? <a href="#termin" class="zum-termin">Termin buchen</a> oder <a href="#" class="wa">WhatsApp</a></p>
+<main id="inhalt">
+<h1>Was Patientinnen heute finden, wenn sie nach Ihnen suchen</h1>
+<p class="einstieg">Es gibt keine eigene Webseite der Praxis. Wer sucht, landet in Verzeichnissen, die sich widersprechen, und oft nur beim Telefon. Unten können Sie das selbst ausprobieren. Alles stammt aus öffentlichen Angaben, gelesen am 2. Dezember 2026.</p>
+<p>Lieber gleich sprechen? <a href="#termin" class="zum-termin">Termin buchen</a> oder <a href="#" class="wa">WhatsApp</a></p>
 
 <div class="punkt">
   <h2>Eine Praxis, drei verschiedene Sprechzeiten</h2>
-  <p>Wer wissen will, wann die Praxis offen ist, bekommt je nach Seite eine andere Antwort. Probieren Sie es aus: Wählen Sie einen Tag und eine Uhrzeit.</p>
-  <div class="pruefer">
+  <p>Wer wissen will, wann die Praxis offen ist, bekommt je nach Seite eine andere Antwort. Wählen Sie einen Tag und eine Uhrzeit.</p>
+  <div class="vergleich">
     <div class="wahl-zeile">
       <div><label for="tag">Tag</label>
-        <select id="tag"><option value="1">Montag</option><option value="2">Dienstag</option><option value="3">Mittwoch</option><option value="4">Donnerstag</option><option value="5" selected>Freitag</option><option value="6">Samstag</option><option value="0">Sonntag</option></select></div>
+        <select id="tag">
+          <option value="1">Montag</option>
+          <option value="2">Dienstag</option>
+          <option value="3">Mittwoch</option>
+          <option value="4">Donnerstag</option>
+          <option value="5" selected>Freitag</option>
+          <option value="6">Samstag</option>
+          <option value="0">Sonntag</option>
+        </select>
+      </div>
       <div><label for="uhr">Uhrzeit</label><select id="uhr"></select></div>
       <button type="button" id="jetzt">Jetzt</button>
     </div>
     <div class="karten" id="karten"></div>
     <p id="urteil"></p>
   </div>
-  <p class="quelle">Quellen, gelesen am 2. Dezember 2026: Google-Unternehmensprofil (16:04 Uhr), Jameda-Profil, Verzeichnis Libersave. Auf Jameda steht am Freitag zusätzlich ein zweiter Block von 12 bis 14 Uhr, genau so übernommen.</p>
-  <p class="entwurf">Im Entwurf: Die Zeiten stehen einmal, klar und oben. Sie bestimmen, welche gelten. <a href="index.html">Ansehen</a></p>
+  <p class="quelle">Quellen: Google-Unternehmensprofil (16:04 Uhr), Jameda-Profil, Verzeichnis Libersave. Auf Jameda steht am Freitag zusätzlich ein zweiter Block von 12 bis 14 Uhr, genau so übernommen.</p>
+  <p class="verweis">Im Entwurf stehen die Zeiten einmal, oben und klar. Sie bestimmen, welche gelten. <a href="index.html#ort">Ansehen</a></p>
 </div>
 
 <div class="punkt">
@@ -151,8 +61,8 @@ img, picture { -webkit-user-select: none; user-select: none; -webkit-touch-callo
   <p>Ohne eigene Webseite bleibt Patientinnen oft nur der Anruf. Haken Sie an, was bei Ihnen vorkommt. Es sind Beispiele, keine Messung.</p>
   <ul class="anrufe" id="anrufe">
     <li class="online"><label><input type="checkbox"><span>„Wann haben Sie geöffnet?“</span><span class="wohin">steht auf der Webseite</span></label></li>
-    <li class="online"><label><input type="checkbox"><span>„Ich brauche einen Termin zur Vorsorge.“</span><span class="wohin">Online-Anfrage</span></label></li>
-    <li class="online"><label><input type="checkbox"><span>„Kann ich meine Pille verlängern lassen?“</span><span class="wohin">Online-Anfrage, die Praxis entscheidet</span></label></li>
+    <li class="online"><label><input type="checkbox"><span>„Ich brauche einen Termin zur Vorsorge.“</span><span class="wohin">online gewählt</span></label></li>
+    <li class="online"><label><input type="checkbox"><span>„Kann ich meine Pille verlängern lassen?“</span><span class="wohin">online, die Praxis entscheidet</span></label></li>
     <li class="online"><label><input type="checkbox"><span>„Wo genau ist die Praxis?“</span><span class="wohin">steht auf der Webseite</span></label></li>
     <li class="online"><label><input type="checkbox"><span>„Spricht jemand Arabisch oder Englisch?“</span><span class="wohin">steht auf der Webseite</span></label></li>
     <li class="online"><label><input type="checkbox"><span>„Was muss ich zum ersten Mal mitbringen?“</span><span class="wohin">steht auf der Webseite</span></label></li>
@@ -162,39 +72,38 @@ img, picture { -webkit-user-select: none; user-select: none; -webkit-touch-callo
   <div class="balken" id="balken"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <p id="anruf-urteil"></p>
   <p class="quelle">Ob und wie viele solche Anrufe es bei Ihnen gibt, weiß nur die Praxis. Eilige Fälle bleiben selbstverständlich am Telefon.</p>
-  <p class="entwurf">Im Entwurf: Öffnungszeiten, Anfahrt, Sprachen und Ablauf stehen auf der Seite, und der Rückruf-Wunsch kommt fertig sortiert in der Praxis an. <a href="index.html#termin">Ansehen</a></p>
+  <p class="verweis">Im Entwurf wählen Patientinnen den Termin selbst. Öffnungszeiten, Anfahrt und Sprachen stehen auf der Seite. <a href="index.html#termin">Ausprobieren</a></p>
 </div>
 
 <div class="punkt">
   <h2>Einen Termin gibt es nur am Telefon</h2>
   <p>Auf Jameda steht, dass Ihre Praxis dort keine Online-Terminbuchung anbietet. Bei Arzt-Auskunft steht „Termine nur nach Vereinbarung“. Wer abends oder am Wochenende einen Termin sucht, kann nur warten, bis morgens jemand abnimmt.</p>
-  <p class="entwurf">Im Entwurf: eine Termin-Anfrage mit Anliegen, Wunschzeit, Telefon und Sprache. Die Praxis ruft zu der Zeit zurück, die die Patientin angibt, und nicht mitten im Gespräch mit der nächsten. <a href="index.html#termin">Ausprobieren</a></p>
+  <p class="verweis">Im Entwurf: Anliegen antippen, Uhrzeit wählen, Name und Telefon. Die Praxis hat die Angaben schon, bevor der nächste Anruf kommt. <a href="index.html#termin">Ausprobieren</a></p>
 </div>
 
 <div class="punkt">
   <h2>Es gibt keine eigene Adresse im Netz</h2>
   <p>Im Google-Profil ist keine Webseite eingetragen. Patientinnen finden die Praxis nur über Verzeichnisse, auf denen Dritte die Angaben pflegen. Ein eigenes Impressum und eine eigene Datenschutzerklärung gibt es erst mit einer eigenen Seite. Auf Jameda stehen 14 Bewertungen aus den Jahren 2017 bis 2020, unter keiner steht eine Antwort der Praxis.</p>
-  <p class="entwurf">Im Entwurf: eine Adresse, die Ihnen gehört, mit allem Nötigen von Anfang an. <a href="index.html#kontakt">Ansehen</a></p>
+  <p class="verweis">Im Entwurf: eine Adresse, die Ihnen gehört, mit Impressum und Datenschutz. <a href="index.html#ort">Ansehen</a></p>
 </div>
 
 <div class="punkt">
-  <h2>Das Gefühl „hier bin ich richtig“ fehlt</h2>
-  <p>In den Verzeichnissen steht, dass es eine Praxis ist, aber nicht, wie es dort ist. Wer sich bei einem Frauenarzt nicht sicher fühlt, entscheidet oft schon vor dem Anruf. Ein paar echte Fotos, klare Sätze, die Sprachen der Praxis und ein Überblick über den ersten Besuch nehmen die Scheu vor dem ersten Termin.</p>
-  <p class="entwurf">Im Entwurf: Fotos aus Ihrem Google-Profil (als Platzhalter), Sätze in Patientensprache und der Ablauf des ersten Besuchs. <a href="index.html">Ansehen</a></p>
+  <h2>Das Gefühl, hier bin ich richtig, muss man sich heute denken</h2>
+  <p>In den Verzeichnissen steht, dass es eine Praxis ist, aber nicht, wie es dort zugeht. Wer sich bei einem Frauenarzt unsicher fühlt, entscheidet oft schon vor dem Anruf. Ein paar echte Fotos, klare Sätze und der Ablauf des ersten Besuchs nehmen die Scheu, bevor man die Tür öffnet.</p>
+  <p class="verweis">Im Entwurf stehen Fotos aus Ihrem Google-Profil. Die Texte sind Vorschläge, in der Sprache der Patientinnen. <a href="index.html">Ansehen</a></p>
 </div>
 
 <div class="schluss">
-  <p>Das alles lässt sich überschaubar umsetzen, ohne dass die Praxis dafür etwas anhalten muss. Wenn Sie darüber sprechen möchten:</p>
-  <p class="knoepfe"><a href="#termin" class="k1 zum-termin">Termin buchen</a> <a href="#" class="k2 wa"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.2-3.6A8 8 0 1 1 8 19z"/></svg> WhatsApp</a></p>
-  <p>Alexander Mäding, praxisecht.de<br><a href="mailto:[REDACTED]">[REDACTED]</a></p>
+  <p>Das lässt sich überschaubar umsetzen, ohne dass die Praxis dafür etwas anhalten muss. Wenn Sie darüber sprechen möchten:</p>
+  <p class="knoepfe"><a href="#termin" class="k1 zum-termin">Termin buchen</a> <a href="#" class="k2 wa">WhatsApp</a></p>
+  <p>Alexander Mäding, <a href="https://praxisecht.de">praxisecht.de</a></p>
 </div>
-
 </main>
-<p class="fuss">Stand: 2. Dezember 2026. Angaben aus Google, Jameda, Arzt-Auskunft und Libersave. <a href="index.html">Zum Entwurf</a></p>
+
+<p class="quelle" style="margin-top:40px">Stand: 2. Dezember 2026. Angaben aus Google, Jameda, Arzt-Auskunft und Libersave. <a href="index.html">Zum Entwurf</a></p>
 </div>
 
-<!-- Termin direkt buchen, geht nur per Klick auf Termin buchen -->
-<dialog id="termin">
+<dialog id="gespraechsfenster">
   <div class="t-kopf"><b>Wann passt es Ihnen?</b> <span>30 Minuten, per Video</span></div>
   <div class="t1">
     <div class="t-inhalt"><div id="slots"><p class="klein">Freie Termine werden geladen …</p></div><p class="fehler" id="f1"></p></div>
@@ -216,12 +125,9 @@ img, picture { -webkit-user-select: none; user-select: none; -webkit-touch-callo
     <div class="t-fuss"><span></span><button type="button" class="weiter" data-zu>Schließen</button></div>
   </div>
 </dialog>
-<script>
-// Bilder: kein Rechtsklick, kein Ziehen
-document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('img, picture')) e.preventDefault() })
-document.addEventListener('dragstart', function (e) { if (e.target.closest && e.target.closest('img, picture')) e.preventDefault() })
 
-// WhatsApp: Nummer steht nur hier, nicht sichtbar auf der Seite
+<script src="js/seite.js"></script>
+<script>
 var waNr = '4917643433973'
 function whatsapp(text) { window.open('https://wa.me/' + waNr + '?text=' + encodeURIComponent(text), '_blank') }
 document.querySelectorAll('.wa').forEach(function (a) {
@@ -272,7 +178,7 @@ zaehle()
 
 // Termin-Fenster: Termine wie auf praxisecht.de, frühestens in 3 Tagen
 var buchen = true // false: Termin geht stattdessen per WhatsApp raus
-var fenster = document.getElementById('termin'), start = 0
+var fenster = document.getElementById('gespraechsfenster'), start = 0
 fenster.querySelectorAll(buchen ? '.ohne-buchen' : '.nur-buchen').forEach(function (x) { x.style.display = 'none' })
 if (!buchen) document.getElementById('buchen').textContent = 'Termin per WhatsApp schicken'
 var zeiten = { 1: ['10:00', '15:30'], 2: ['10:00', '15:30'], 3: ['09:30', '14:00'], 4: ['11:00', '15:00'] }
@@ -341,6 +247,7 @@ document.getElementById('buchen').onclick = function () {
       document.getElementById('wa-ersatz').onclick = function (e) { e.preventDefault(); whatsapp('Hallo Herr Mäding, hier ist die Praxis Osseiran, wir hätten gern den Termin ' + termin + '. Viele Grüße, ' + vn.value.trim()) }
     })
 }
+
 </script>
 </body>
 </html>
