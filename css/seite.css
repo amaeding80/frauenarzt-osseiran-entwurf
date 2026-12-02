@@ -694,7 +694,10 @@ body.schrift-sehr { font-size: 24px; }
 
 /* Barrierefrei-Knopf auf dem Handy: nur das Symbol, näher am Rand */
 @media (max-width: 700px) {
-  .barriere-leiste { top: 44%; }
+  .barriere-leiste {
+    top: auto;
+    bottom: 24px;
+  }
   .darstellung-auf {
     min-width: 44px;
     width: 44px;
@@ -704,7 +707,12 @@ body.schrift-sehr { font-size: 24px; }
   }
   .darstellung-auf span { display: none; }
   .darstellung-auf svg { width: 22px; height: 22px; }
+  #darstellung-feld {
+    top: auto;
+    bottom: 0;
+  }
   .innen { margin-right: 56px; }
+  .unten { padding-bottom: 84px; }
 }
 
 /* Handy: zuerst der Flur, der Text kommt gerade darüber, ohne runde Karte */
@@ -736,10 +744,9 @@ body.schrift-sehr { font-size: 24px; }
   }
   .satz {
     position: relative;
-    margin: -40px 18px 0 18px;
-    margin-right: 56px;
+    margin: -120px 0 0;
     background: #F8F1EA;
-    padding: 18px 0 0;
+    padding: 26px 18px 0;
   }
 }
 
