@@ -162,3 +162,20 @@ if (senden) {
   }
 }
 
+
+// Menü auf dem Handy
+var menuAuf = document.querySelector('.menu-auf')
+var menu = document.getElementById('menu')
+if (menuAuf && menu) {
+  menuAuf.onclick = function () {
+    var offen = menu.className.indexOf('offen') > -1
+    menu.className = offen ? 'menu' : 'menu offen'
+    menuAuf.setAttribute('aria-expanded', offen ? 'false' : 'true')
+  }
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.onclick = function () {
+      menu.className = 'menu'
+      menuAuf.setAttribute('aria-expanded', 'false')
+    }
+  })
+}

@@ -15,21 +15,27 @@
   <a class="name" href="index.html">Praxis Dr. Osseiran</a>
   <p class="oben-rechts">
     <a href="index.html">Zum Entwurf</a>
-    <button type="button" class="darstellung-auf" id="darstellung-auf" aria-expanded="false" aria-controls="darstellung-feld" aria-label="Schrift &amp; Kontrast">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="5" r="2.1" fill="currentColor"/>
-        <path d="M4.5 10.5h15M12 10.5v5l-4.2 6.2M12 15.5l4.2 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="darstellung-wort">Schrift &amp; Kontrast</span>
-    </button>
   </p>
 </header>
-<div id="darstellung-feld" hidden>
-  <button type="button" id="schrift-plus">Schrift größer</button>
-  <button type="button" id="schrift-minus">Schrift kleiner</button>
-  <button type="button" id="kontrast">Starker Kontrast</button>
-  <button type="button" id="bewegung">Weniger Bewegung</button>
 </div>
+
+<div class="barriere-leiste">
+  <button type="button" class="darstellung-auf" id="darstellung-auf" aria-expanded="false" aria-controls="darstellung-feld" aria-label="Barrierefrei">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="5" r="2.1" fill="currentColor"/>
+      <path d="M4.5 10.5h15M12 10.5v5l-4.2 6.2M12 15.5l4.2 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Barrierefrei</span>
+  </button>
+  <div id="darstellung-feld" hidden>
+    <button type="button" id="schrift-plus">Schrift größer</button>
+    <button type="button" id="schrift-minus">Schrift kleiner</button>
+    <button type="button" id="kontrast">Starker Kontrast</button>
+    <button type="button" id="bewegung">Weniger Bewegung</button>
+  </div>
+</div>
+
+<div class="lese">
 
 <main id="inhalt">
 <h1>Was Patientinnen heute finden, wenn sie nach Ihnen suchen</h1>

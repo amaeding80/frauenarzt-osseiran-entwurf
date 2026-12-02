@@ -8,127 +8,199 @@
 <meta name="description" content="Praxis Dr. Ihsan Osseiran, Frauenheilkunde und Geburtshilfe. Termine online wählen, Telefon 0203 69029.">
 <link rel="stylesheet" href="css/seite.css">
 </head>
-<!-- Entwurf-Leiste aus: ?ohne=1 -->
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt springen</a>
 
-<div class="innen">
-
 <header class="oben">
-  <a class="name" href="#">Praxis Dr. Osseiran</a>
-  <p class="oben-rechts">
-    <a href="tel:+4920369029">0203 69029</a>
-    <a href="#termin">Termin</a>
-    <button type="button" class="darstellung-auf" id="darstellung-auf" aria-expanded="false" aria-controls="darstellung-feld" aria-label="Schrift &amp; Kontrast">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
-        <circle cx="12" cy="5" r="2.1" fill="currentColor"/>
-        <path d="M4.5 10.5h15M12 10.5v5l-4.2 6.2M12 15.5l4.2 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span class="darstellung-wort">Schrift &amp; Kontrast</span>
-    </button>
-  </p>
+  <div class="innen oben-zeile">
+    <a class="name" href="#">Praxis Dr. Osseiran</a>
+    <nav class="menu" id="menu">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#sprechzeiten">Sprechzeiten</a>
+      <a href="#anfahrt">Anfahrt</a>
+    </nav>
+    <p class="oben-rechts">
+      <a class="oben-tel" href="tel:+4920369029">0203 69029</a>
+      <a class="knopf" href="#termin">Termin</a>
+      <button type="button" class="menu-auf" aria-expanded="false" aria-controls="menu">Menü</button>
+    </p>
+  </div>
 </header>
 
-<div id="darstellung-feld" hidden>
-  <button type="button" id="schrift-plus">Schrift größer</button>
-  <button type="button" id="schrift-minus">Schrift kleiner</button>
-  <button type="button" id="kontrast">Starker Kontrast</button>
-  <button type="button" id="bewegung">Weniger Bewegung</button>
+<!-- fest am rechten Rand, bleibt beim Scrollen sichtbar -->
+<div class="barriere-leiste">
+  <button type="button" class="darstellung-auf" id="darstellung-auf" aria-expanded="false" aria-controls="darstellung-feld" aria-label="Barrierefrei">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="5" r="2.1" fill="currentColor"/>
+      <path d="M4.5 10.5h15M12 10.5v5l-4.2 6.2M12 15.5l4.2 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <span>Barrierefrei</span>
+  </button>
+  <div id="darstellung-feld" hidden>
+    <button type="button" id="schrift-plus">Schrift größer</button>
+    <button type="button" id="schrift-minus">Schrift kleiner</button>
+    <button type="button" id="kontrast">Starker Kontrast</button>
+    <button type="button" id="bewegung">Weniger Bewegung</button>
+  </div>
 </div>
 
 <main id="inhalt">
 
-<div class="einstieg-reihe">
-  <div class="satz">
-    <h1>Bei uns haben Sie Zeit für Ihre Vorsorge und für Ihre Fragen.</h1>
-    <p>Ob die Vorsorge ansteht, Sie schwanger sind oder Ihnen etwas unsicher ist: Suchen Sie sich hier einfach einen Termin. Wenn Sie zu uns kommen, wissen wir schon, worum es geht. Sie warten nicht in der Leitung, und wir können in Ruhe mit Ihnen sprechen.</p>
-    <!-- hier später Foto von Dr. Osseiran -->
-    <p class="kennen">Ich bin Dr. Ihsan Osseiran, Facharzt für Frauenheilkunde und Geburtshilfe. Zusammen mit meiner Mitarbeiterin bin ich für Sie da. Wir sprechen mit Ihnen auf Deutsch, English, Français, <span lang="ar" dir="rtl">العربية</span> und <span lang="ru">Русский</span>.</p>
+<section class="auftakt">
+  <div class="innen auftakt-zeile">
+    <div class="satz">
+      <h1>Bei uns haben Sie Zeit für Ihre Vorsorge und für Ihre Fragen.</h1>
+      <p>Ob die Vorsorge ansteht, Sie schwanger sind oder Ihnen etwas unsicher ist: Suchen Sie sich hier einfach einen Termin. Wenn Sie zu uns kommen, wissen wir schon, worum es geht. Sie warten nicht in der Leitung, und wir können in Ruhe mit Ihnen sprechen.</p>
+      <p class="auftakt-wege">
+        <a class="knopf" href="#termin">Termin wählen</a>
+        <a href="tel:+4920369029">0203 69029</a>
+      </p>
+    </div>
+    <figure class="auftakt-bild">
+      <!-- Platzhalter, bis die Praxis eigene Fotos liefert -->
+      <img src="bilder/flur.webp" alt="Heller Flur in einer Praxis, mit Pflanzen am Weg" width="1600" height="1347">
+    </figure>
   </div>
+</section>
 
-  <section class="buchung" id="termin">
-    <h2>Ihren Termin wählen</h2>
-
-    <p id="frage-grund">Worum geht es bei Ihnen?</p>
-    <div class="anliegen" id="anliegen">
-      <button type="button" data-grund="Vorsorge">Vorsorge</button>
-      <button type="button" data-grund="Schwangerschaft">Schwangerschaft</button>
-      <button type="button" data-grund="Beschwerden">Beschwerden</button>
-      <button type="button" data-grund="Rezept oder Verhütung">Rezept oder Verhütung</button>
-    </div>
-    <p class="anruf-hinweis">Lieber anrufen? <a href="tel:+4920369029">0203 69029</a></p>
-
-    <div id="kalender" hidden>
-      <p id="frage-zeit">Welcher Zeitpunkt passt Ihnen?</p>
-      <div class="woche" id="woche"></div>
-    </div>
-
-    <div class="angaben" id="angaben" hidden>
-      <p>Damit wir Ihren Termin zuordnen können:</p>
-      <label for="name">Ihr Name<input type="text" id="name" name="name" autocomplete="name"></label>
-      <label for="telefon">Telefon für eine kurze Bestätigung<input type="tel" id="telefon" name="telefon" autocomplete="tel"></label>
-      <div class="senden-zeile">
-        <button type="button" class="senden" id="senden">Termin übernehmen</button>
-        <p class="demo-hinweis">Demo, es wird nichts gesendet.</p>
+<section class="streifen" id="leistungen">
+  <div class="innen">
+    <h2>Womit wir Sie begleiten</h2>
+    <div class="kacheln">
+      <div>
+        <h3>Vorsorge</h3>
+        <p>Wenn die Untersuchung fällig ist, nehmen wir uns Zeit für den Blick auf Ihre Gesundheit und für Ihre Fragen.</p>
+      </div>
+      <div>
+        <h3>Schwangerschaft</h3>
+        <p>Von der ersten Bestätigung an begleiten wir Sie durch die Schwangerschaft, ruhig und in Ihrer Sprache.</p>
+      </div>
+      <div>
+        <h3>Beschwerden</h3>
+        <p>Wenn etwas wehtut oder anders ist als sonst, schauen wir gemeinsam, was hinter den Beschwerden steckt.</p>
+      </div>
+      <div>
+        <h3>Verhütung und Rezept</h3>
+        <p>Wenn die Pille ausläuft oder nicht mehr passt, finden wir in Ruhe eine Lösung, die zu Ihnen gehört.</p>
+      </div>
+      <div>
+        <h3>Kinderwunsch</h3>
+        <p>Wenn es mit dem Schwangerwerden nicht klappt, haben wir Zeit für ein ruhiges Gespräch über die nächsten Schritte.</p>
+      </div>
+      <div>
+        <h3>In Ihrer Sprache</h3>
+        <p>Deutsch, English, Français, <span lang="ar" dir="rtl">العربية</span> und <span lang="ru">Русский</span>.</p>
       </div>
     </div>
-
-    <div class="ok" id="ok" hidden role="status" tabindex="-1">
-      <h3>Ihr Termin ist vorgemerkt.</h3>
-      <p>Das ist eine Demo. In der fertigen Webseite käme jetzt eine kurze Bestätigung bei Ihnen an, und wir hätten Anliegen und Uhrzeit schon vorliegen.</p>
-      <dl>
-        <dt>Anliegen</dt><dd id="ok-grund"></dd>
-        <dt>Termin</dt><dd id="ok-zeit"></dd>
-        <dt>Name, Telefon</dt><dd id="ok-wer"></dd>
-      </dl>
+    <p class="kachel-satz">Wir behandeln gesetzlich und privat Versicherte. Termine nach Vereinbarung.</p>
+    <div class="kennen-zeile">
+      <div class="kennen-text">
+        <p>Wenn Sie schwanger sind, begleiten wir Sie von der ersten Bestätigung an. Es bleibt Zeit für Ihre Fragen, und Sie müssen uns am Empfang nicht alles noch einmal erklären.</p>
+      </div>
+      <figure class="kennen-bild">
+        <!-- Platzhalter, bis die Praxis eigene Fotos liefert -->
+        <img src="bilder/schwangerschaft.webp" alt="Schwangere Frau am Fenster, die Hände auf dem Bauch" width="1400" height="895">
+      </figure>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<div class="text-reihe">
-  <section class="kommen" id="kommen">
-    <h2>Wenn Sie das erste Mal zu uns kommen</h2>
-    <p>Ihr Termin und Ihr Anliegen liegen dann schon vor. Am Empfang müssen Sie uns nicht noch einmal alles erklären. Wir rufen Sie auf, Sie haben einen Moment zum Ankommen, und dann bleibt Zeit für unser Gespräch.</p>
-  </section>
+<section class="streifen streifen-termin" id="termin">
+  <div class="innen">
+    <h2>Ihren Termin wählen</h2>
+    <p class="termin-ablauf">Zuerst wählen Sie Ihr Anliegen, dann einen freien Zeitpunkt, zum Schluss Ihren Namen und Ihre Telefonnummer. In der fertigen Webseite käme danach eine kurze Bestätigung bei Ihnen an, und wir hätten alles schon vorliegen.</p>
 
-  <section class="begleitung" id="begleitung">
-    <h2>Womit wir Sie begleiten</h2>
-    <p>Zur Vorsorge, wenn die Untersuchung fällig ist. In der Schwangerschaft, von der ersten Bestätigung an. Wenn die Pille ausläuft oder nicht mehr passt. Wenn etwas wehtut oder anders ist als sonst. Und wenn es mit dem Schwangerwerden nicht klappt, für ein ruhiges Gespräch über die nächsten Schritte.</p>
-    <p>Wir behandeln gesetzlich und privat Versicherte. Termine nach Vereinbarung.</p>
-  </section>
-</div>
+    <div class="buchung">
+      <p id="frage-grund">Worum geht es bei Ihnen?</p>
+      <div class="anliegen" id="anliegen">
+        <button type="button" data-grund="Vorsorge">Vorsorge</button>
+        <button type="button" data-grund="Schwangerschaft">Schwangerschaft</button>
+        <button type="button" data-grund="Beschwerden">Beschwerden</button>
+        <button type="button" data-grund="Rezept oder Verhütung">Rezept oder Verhütung</button>
+      </div>
+      <p class="anruf-hinweis">Lieber anrufen? <a href="tel:+4920369029">0203 69029</a></p>
 
+      <div id="kalender" hidden>
+        <p id="frage-zeit">Welcher Zeitpunkt passt Ihnen?</p>
+        <div class="woche" id="woche"></div>
+      </div>
 
-<div class="schluss-reihe">
-  <section class="sprachen">
-    <h2>Wir sprechen Ihre Sprache</h2>
-    <ul class="sprachsaetze">
-      <li lang="en">You are welcome to speak with us in English.</li>
-      <li lang="fr">Nous pouvons aussi parler français avec vous.</li>
-      <li lang="ar" dir="rtl">يمكننا التحدث معكِ بالعربية.</li>
-      <li lang="ru">Мы можем говорить с вами по-русски.</li>
-    </ul>
-  </section>
+      <div class="angaben" id="angaben" hidden>
+        <p>Damit wir Ihren Termin zuordnen können:</p>
+        <label for="name">Ihr Name<input type="text" id="name" name="name" autocomplete="name"></label>
+        <label for="telefon">Telefon für eine kurze Bestätigung<input type="tel" id="telefon" name="telefon" autocomplete="tel"></label>
+        <div class="senden-zeile">
+          <button type="button" class="senden" id="senden">Termin übernehmen</button>
+          <p class="demo-hinweis">Demo, es wird nichts gesendet.</p>
+        </div>
+      </div>
 
-  <section class="ort" id="ort">
-    <h2>Unsere Praxis</h2>
-    <p>Dr. Ihsan Osseiran<br>Facharzt für Frauenheilkunde und Geburtshilfe<br>Wanheimer Straße 72<br>47053 Duisburg<br><a href="https://maps.google.com/?q=Wanheimer+Str.+72,+47053+Duisburg">Route anzeigen</a></p>
-    <p>Telefon <a href="tel:+4920369029">0203 69029</a></p>
-    <h3>Sprechzeiten</h3>
-    <dl class="zeiten">
-      <dt>Mo, Di, Do</dt><dd>8:30 – 12:00 und 14:30 – 18:00 Uhr</dd>
-      <dt>Mi, Fr</dt><dd>8:30 – 12:00 Uhr</dd>
-    </dl>
-    <p class="notfall">Außerhalb der Sprechzeiten: ärztlicher Bereitschaftsdienst 116&nbsp;117, im Notfall 112.</p>
-  </section>
-</div>
+      <div class="ok" id="ok" hidden role="status" tabindex="-1">
+        <h3>Ihr Termin ist vorgemerkt.</h3>
+        <p>Das ist eine Demo. In der fertigen Webseite käme jetzt eine kurze Bestätigung bei Ihnen an, und wir hätten Anliegen und Uhrzeit schon vorliegen.</p>
+        <dl>
+          <dt>Anliegen</dt><dd id="ok-grund"></dd>
+          <dt>Termin</dt><dd id="ok-zeit"></dd>
+          <dt>Name, Telefon</dt><dd id="ok-wer"></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="streifen" id="vorstellung">
+  <div class="innen kennen-zeile">
+    <div class="kennen-text">
+      <!-- Porträt von Dr. Osseiran fehlt -->
+      <h2>Ich bin Dr. Ihsan Osseiran</h2>
+      <p>Ich bin Facharzt für Frauenheilkunde und Geburtshilfe. Zusammen mit meiner Mitarbeiterin bin ich für Sie da. Wir sprechen mit Ihnen auf Deutsch, English, Français, <span lang="ar" dir="rtl">العربية</span> und <span lang="ru">Русский</span>.</p>
+      <p>Wenn Sie das erste Mal zu uns kommen, liegen Ihr Termin und Ihr Anliegen schon vor. Am Empfang müssen Sie uns nicht noch einmal alles erklären. Wir rufen Sie auf, Sie haben einen Moment zum Ankommen, und dann bleibt Zeit für unser Gespräch.</p>
+    </div>
+    <figure class="kennen-bild">
+      <!-- Porträt von Dr. Osseiran fehlt. Platzhalter: neutrales Raumbild, bis die Praxis ein Foto von ihm liefert. -->
+      <img src="bilder/wartezimmer.webp" alt="Wartebereich mit Stühlen und einer Pflanze" width="1200" height="1914">
+    </figure>
+  </div>
+</section>
+
+<section class="streifen streifen-hell" id="sprechzeiten">
+  <div class="innen schluss-zeile">
+    <div class="ort-spalte">
+      <h2>Sprechzeiten</h2>
+      <dl class="zeiten">
+        <dt>Mo, Di, Do</dt><dd>8:30 – 12:00 und 14:30 – 18:00 Uhr</dd>
+        <dt>Mi, Fr</dt><dd>8:30 – 12:00 Uhr</dd>
+      </dl>
+      <p class="notfall">Außerhalb der Sprechzeiten: ärztlicher Bereitschaftsdienst 116&nbsp;117, im Notfall 112.</p>
+
+      <h2 class="sprachen-kopf">Wir sprechen Ihre Sprache</h2>
+      <ul class="sprachsaetze">
+        <li lang="en">You are welcome to speak with us in English.</li>
+        <li lang="fr">Nous pouvons aussi parler français avec vous.</li>
+        <li lang="ar" dir="rtl">يمكننا التحدث معكِ بالعربية.</li>
+        <li lang="ru">Мы можем говорить с вами по-русски.</li>
+      </ul>
+    </div>
+    <div class="ort-spalte" id="anfahrt">
+      <h2>Unsere Praxis</h2>
+      <p>Dr. Ihsan Osseiran<br>Facharzt für Frauenheilkunde und Geburtshilfe<br>Wanheimer Straße 72<br>47053 Duisburg</p>
+      <p>Telefon <a href="tel:+4920369029">0203 69029</a></p>
+      <div class="kartenplatz">
+        <p>Wanheimer Straße 72, 47053 Duisburg</p>
+        <a href="https://maps.google.com/?q=Wanheimer+Str.+72,+47053+Duisburg">Route anzeigen</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 
 <footer class="unten">
-  <span>Praxis Dr. Osseiran, Duisburg · <a href="#" data-demo="impressum">Impressum</a> · <a href="#" data-demo="datenschutz">Datenschutz</a></span>
+  <div class="innen unten-zeile">
+    <span>Praxis Dr. Osseiran, Duisburg · <a href="#" data-demo="impressum">Impressum</a> · <a href="#" data-demo="datenschutz">Datenschutz</a></span>
+    <span class="bild-hinweis">Bilder: Platzhalter</span>
+  </div>
 </footer>
-</div>
 
 <p id="hinweis" role="status"></p>
 <script src="js/seite.js"></script>

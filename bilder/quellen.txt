@@ -1,3 +1,27 @@
-Fotos der Praxis Dr. Osseiran, Wanheimer Straße 72, Duisburg-Hochfeld.
-Quelle: Google-Unternehmensprofil, Stand 2. Dezember 2026.
-Im aktuellen Entwurf nicht auf der Seite verwendet.
+Platzhalter-Fotos, bis die Praxis eigene Fotos liefert.
+Lizenz jeweils: Pexels-Lizenz (kostenlos, kommerzielle Nutzung erlaubt).
+Heruntergeladen am 2. Dezember 2026.
+
+flur.webp
+  Pexels-Foto 16571744, Fotograf: Yusuf Çelik
+  https://www.pexels.com/photo/ligths-in-empty-corridor-16571744/
+  Verwendung: Kopfbereich (Hero). Ausschnitt ohne das Exit-Schild am Ende des Flurs.
+
+wartezimmer.webp
+  Pexels-Foto 29637410, Fotografin: Renee B
+  https://www.pexels.com/photo/modern-office-waiting-area-with-chairs-and-plant-29637410/
+  Verwendung: neben „Ich bin Dr. Ihsan Osseiran“. Ausschnitt ohne Wasserspender und Steckdose.
+  Porträt von Dr. Osseiran fehlt; dieses Raumbild steht nur als Platzhalter.
+
+schwangerschaft.webp
+  Pexels-Foto 32592287
+  https://www.pexels.com/photo/serene-pregnant-woman-by-sunlit-window-32592287/
+  Verwendung: neben einem kurzen Text zur Schwangerschaft, unter den Leistungskacheln.
+  Der Name der Fotografin oder des Fotografen war auf der Pexels-Seite nicht eindeutig lesbar.
+
+Nicht mehr auf der Seite (falsches Geschlecht bzw. typische Stockfoto-Pose):
+  begruessung.webp – Pexels 8313187, RDNE Stock project (Händedruck, Ärztin)
+  gespraech.webp – Pexels 5214997 (Ärztin im Gespräch)
+
+Die früheren Fotos aus dem Google-Unternehmensprofil (arzt, empfang, wartebereich, schild-*)
+werden auf der Seite nicht verwendet: störende Details oder unsaubere Ausschnitte.
