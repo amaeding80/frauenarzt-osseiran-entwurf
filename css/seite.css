@@ -273,6 +273,7 @@ select:focus-visible {
 /* Willkommen in den Sprachen der Praxis, kommt auf der Seite immer wieder vor */
 .gruss { margin: 0; color: #6f3a44; font-size: 24px; line-height: 1.5; }
 .gruss span { display: inline-block; white-space: nowrap; }
+.gruss .gruss-punkt { display: inline; }
 .gruss:lang(ar), .gruss [lang="ar"] { font-size: 1.15em; }
 .gruss-klein { font-size: 18px; margin: 16px 0 4px; }
 .gruss-band {
@@ -283,6 +284,13 @@ select:focus-visible {
   border-bottom: 1px solid #e4d8ce;
 }
 .gruss-satz { margin: 2px 0 0; font-size: 17px; color: #5a4a46; }
+.gruss-leser {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
 
 /* Demo-Bereich */
 .demo-kasten {
@@ -734,6 +742,76 @@ body.schrift-sehr { font-size: 24px; }
     padding: 18px 0 0;
   }
 }
+
+/* Handy: ein Begrüßungswort nach dem anderen, ruhig ausgewechselt */
+@media (max-width: 700px) {
+  .gruss-band .gruss {
+    position: relative;
+    height: 52px;
+    margin: 0;
+    font-size: 32px;
+    line-height: 52px;
+    overflow: hidden;
+  }
+  .gruss-band .gruss-punkt { display: none; }
+  .gruss-band .gruss [lang] {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    margin: 0;
+    text-align: center;
+    white-space: nowrap;
+    opacity: 0;
+    animation: gruss-wechsel 12.5s ease-in-out infinite;
+    animation-fill-mode: both;
+  }
+  .gruss-band .gruss [lang="de"] { animation-delay: 0s; }
+  .gruss-band .gruss [lang="en"] { animation-delay: 2.5s; }
+  .gruss-band .gruss [lang="fr"] { animation-delay: 5s; }
+  .gruss-band .gruss [lang="ar"] { animation-delay: 7.5s; }
+  .gruss-band .gruss [lang="ru"] { animation-delay: 10s; }
+}
+
+@keyframes gruss-wechsel {
+  0%, 20%, 100% { opacity: 0; filter: blur(3px); }
+  4%, 16% { opacity: 1; filter: blur(0); }
+}
+
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .gruss-band .gruss {
+    height: auto;
+    font-size: 20px;
+    line-height: 1.5;
+    overflow: visible;
+  }
+  .gruss-band .gruss-punkt { display: inline; }
+  .gruss-band .gruss [lang] {
+    position: static;
+    opacity: 1;
+    filter: none;
+    animation: none;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 700px) {
+  body.wenig-bewegung .gruss-band .gruss {
+    height: auto;
+    font-size: 20px;
+    line-height: 1.5;
+    overflow: visible;
+  }
+  body.wenig-bewegung .gruss-band .gruss-punkt { display: inline; }
+  body.wenig-bewegung .gruss-band .gruss [lang] {
+    position: static;
+    opacity: 1;
+    filter: none;
+    animation: none;
+    white-space: nowrap;
+  }
+}
+
 
 body.ohne-hinweis .demo-hinweis { display: none; }
 
