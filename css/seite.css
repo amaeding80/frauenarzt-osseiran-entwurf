@@ -855,6 +855,19 @@ body.schrift-sehr { font-size: 24px; }
   body.kontrast #gruss-reihe .gruss-karte,
   body.kontrast .anliegen-text { background: #fff; border-color: #111; color: #111; }
   body.kontrast .wisch-knopf { border-color: #111; color: #111; }
+
+  /* Barrierefrei-Knopf: nur das Symbol, näher am Rand */
+  .barriere-leiste { top: 44%; }
+  .darstellung-auf {
+    min-width: 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    gap: 0;
+  }
+  .darstellung-auf span { display: none; }
+  .darstellung-auf svg { width: 22px; height: 22px; }
+  .innen { margin-right: 56px; }
 }
 
 body.ohne-hinweis .demo-hinweis { display: none; }
