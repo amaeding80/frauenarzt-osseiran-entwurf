@@ -699,6 +699,42 @@ body.schrift-sehr { font-size: 24px; }
   .innen { margin-right: 56px; }
 }
 
+/* Handy: zuerst der Flur, der Text kommt gerade darüber, ohne runde Karte */
+@media (max-width: 700px) {
+  .auftakt { padding: 0 0 18px; }
+  .auftakt .innen {
+    margin-left: 0;
+    margin-right: 0;
+    width: auto;
+    max-width: none;
+  }
+  .auftakt-zeile {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+  }
+  .auftakt-bild {
+    order: -1;
+    width: 100%;
+    margin: 0;
+  }
+  .auftakt-bild img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .satz {
+    position: relative;
+    margin: -40px 18px 0 18px;
+    margin-right: 56px;
+    background: #F8F1EA;
+    padding: 18px 0 0;
+  }
+}
+
 body.ohne-hinweis .demo-hinweis { display: none; }
 
 /* ----- Analyse, später dazugekommen ----- */
