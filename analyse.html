@@ -112,7 +112,7 @@
 </div>
 </main>
 
-<p class="quelle" style="margin-top:40px">Stand: 2. Dezember 2026. Angaben aus Google, Jameda, Arzt-Auskunft und Libersave. <a href="index.html">Zum Entwurf</a></p>
+<p class="quelle quelle-stand">Stand: 2. Dezember 2026. Angaben aus Google, Jameda, Arzt-Auskunft und Libersave. <a href="index.html">Zum Entwurf</a></p>
 </div>
 
 <dialog id="gespraechsfenster">
@@ -126,14 +126,14 @@
       <p class="gewaehlt" id="gewaehlt"></p>
       <label class="feld"><span>Vorname</span><input type="text" id="vorname" autocomplete="given-name"></label>
       <label class="feld nur-buchen"><span>E-Mail</span><input type="email" id="email" autocomplete="email"></label>
-      <input type="text" id="hp" tabindex="-1" autocomplete="off" style="display:none">
+      <input type="text" id="hp" class="versteckt" tabindex="-1" autocomplete="off">
       <p class="fehler" id="f2"></p>
       <p class="klein nur-buchen">Die Bestätigung kommt per E-Mail.</p><p class="klein ohne-buchen">Der Termin geht per WhatsApp an mich, ich bestätige ihn kurz.</p>
     </div>
     <div class="t-fuss"><button type="button" class="zurueck" id="zurueck2">Zurück</button> <button type="button" class="weiter" id="buchen">Termin verbindlich buchen</button></div>
   </div>
   <div class="t3">
-    <div class="t-inhalt"><p style="font-size:20px;margin:0 0 8px">Danke, der Termin ist gebucht.</p><p id="danke-text"></p><p class="klein">Sie bekommen gleich eine E-Mail mit allen Angaben.</p></div>
+    <div class="t-inhalt"><p class="danke-zeile">Danke, der Termin ist gebucht.</p><p id="danke-text"></p><p class="klein">Sie bekommen gleich eine E-Mail mit allen Angaben.</p></div>
     <div class="t-fuss"><span></span><button type="button" class="weiter" data-zu>Schließen</button></div>
   </div>
 </dialog>
@@ -146,7 +146,7 @@ document.querySelectorAll('.wa').forEach(function (a) {
   a.onclick = function (e) { e.preventDefault(); whatsapp('Hallo Herr Mäding, ich habe mir Entwurf und Analyse für die Praxis angesehen.') }
 })
 
-// Sprechzeiten laut Quelle, Stand 02.12.2026 (Stunden als Dezimalzahl)
+// Sprechzeiten laut Quelle, Stand 02.12.2026
 var quellen = [
   { name: 'Google-Profil', z: { 1: [[8.5, 12], [14.5, 18]], 2: [[8.5, 12], [14.5, 18]], 3: [[8.5, 12]], 4: [[8.5, 12], [14.5, 18]], 5: [[8.5, 12]], 6: [], 0: [] } },
   { name: 'Jameda', z: { 1: [[9, 12], [15, 18]], 2: [[9, 12], [15, 18]], 3: [[9, 12]], 4: [[9, 12], [15, 18]], 5: [[9, 12], [12, 14]], 6: [], 0: [] } },
@@ -188,7 +188,7 @@ function zaehle() {
 boxen.forEach(function (b) { b.onchange = zaehle })
 zaehle()
 
-// Termin-Fenster: Termine wie auf praxisecht.de, frühestens in 3 Tagen
+// Termin-Fenster, frühestens in 3 Tagen
 var buchen = true // false: Termin geht stattdessen per WhatsApp raus
 var fenster = document.getElementById('gespraechsfenster'), start = 0
 fenster.querySelectorAll(buchen ? '.ohne-buchen' : '.nur-buchen').forEach(function (x) { x.style.display = 'none' })

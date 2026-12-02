@@ -1,7 +1,7 @@
 // Hinweise aus: ?ohne=1
 if (location.search.indexOf('ohne=1') > -1) document.body.classList.add('ohne-hinweis')
 
-// Darstellung merkt der Browser
+// Darstellung merkt sich der Browser
 var feld = document.getElementById('darstellung-feld')
 var aufKnoepfe = document.querySelectorAll('.darstellung-auf')
 function darstellungSchalten() {
@@ -76,7 +76,7 @@ document.querySelectorAll('a[href="#"]').forEach(function (a) {
   }
 })
 
-// Termin zum Ausprobieren, als Fenster, sendet nichts
+// Termin-Fenster, sendet nichts
 var fenster = document.getElementById('termin-fenster')
 var grund = '', zeitText = '', schritt = 1
 var woche = document.getElementById('woche')
@@ -120,7 +120,6 @@ if (fenster) {
     b.onclick = function () { fenster.close() }
   })
   document.getElementById('t-ende').onclick = function () { fenster.close() }
-  // Klick neben das Fenster schließt, Esc schließt von selbst
   fenster.onclick = function (e) { if (e.target === fenster) fenster.close() }
   fenster.onclose = function () { document.documentElement.classList.remove('t-offen') }
   document.getElementById('t-zurueck').onclick = function () { schrittZeigen(schritt - 1) }
@@ -207,7 +206,7 @@ function kalenderBauen() {
   })
 }
 
-// Demo zum Anschauen: läuft von selbst, mit Pause und Wiederholen
+// Demo zum Anschauen, mit Pause und Wiederholen
 var demoFenster = document.getElementById('demo-fenster')
 var aufgaben = [], pos = 0, laeuft = false, uhr2
 var dStand = 1
@@ -228,7 +227,6 @@ function dPanel(n) {
   document.getElementById('d-zaehler').textContent = 'Schritt ' + n + ' von 5'
 }
 
-// Zeiger zu einem Knopf oder Feld schieben
 function dHin(wahl) {
   var ziel = dFinden(wahl)
   var buehne = document.getElementById('d-buehne').getBoundingClientRect()
@@ -312,7 +310,7 @@ function nochmal() {
   weiterSpielen()
 }
 
-// Wer weniger Bewegung möchte, bekommt die Schritte ohne Ablauf zum Weiterklicken
+// Weniger Bewegung: Schritte zum Weiterklicken, ohne Ablauf
 function ohneBewegung() {
   var system = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   return system || document.body.classList.contains('wenig-bewegung')

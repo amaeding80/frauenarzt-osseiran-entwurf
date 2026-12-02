@@ -70,7 +70,7 @@ select:focus-visible {
   margin: 0 auto;
 }
 
-/* Kopfzeile, Schrift fest, wächst nicht mit */
+/* Kopfzeile, Schrift bleibt fest */
 .oben {
   position: sticky;
   top: 0;
@@ -156,7 +156,7 @@ select:focus-visible {
 .abspiel { margin-right: 8px; }
 .knopf:hover { background: #3A2D2B; color: #F8F1EA; }
 
-/* Barrierefrei: fest am rechten Rand, mittig, bleibt beim Scrollen */
+/* Barrierefrei, fest am rechten Rand */
 .barriere-leiste {
   position: fixed;
   right: 0;
@@ -270,7 +270,7 @@ select:focus-visible {
 .anliegen-text .kachel-satz { font-size: 17px; color: #5a4a46; }
 .anliegen-text b { color: #6f3a44; font-weight: 600; }
 
-/* Willkommen in den Sprachen der Praxis, kommt auf der Seite immer wieder vor */
+/* Willkommen in den Sprachen der Praxis */
 .gruss { margin: 0; color: #6f3a44; font-size: 24px; line-height: 1.5; }
 .gruss span { display: inline-block; white-space: nowrap; }
 .gruss .gruss-punkt { display: inline; }
@@ -315,7 +315,7 @@ select:focus-visible {
 .knopf-leise:hover { background: #ead6ce; }
 .anruf-hinweis { margin: 8px 0 0; font-size: 17px; }
 
-/* Fenster: Termin zum Ausprobieren und Demo zum Anschauen */
+/* Termin-Fenster und Demo zum Anschauen */
 html.t-offen { overflow: hidden; }
 #termin-fenster, #demo-fenster {
   border: 0;
@@ -443,7 +443,7 @@ html.t-offen { overflow: hidden; }
 #s5 dd { margin: 0 0 8px; }
 #s5 .knopf { margin-top: 8px; }
 
-/* Hinweis oben im Film-Fenster, gut lesbar */
+/* Hinweis oben im Film-Fenster */
 .d-film {
   margin: 0;
   padding: 16px 22px 14px;
@@ -563,11 +563,8 @@ html.t-offen { overflow: hidden; }
   text-decoration: none;
 }
 .kontakt-link:hover { background: #ead6ce; }
-/* Der Speicher-Knopf ist nur auf dem Handy nötig */
+/* Speicher-Knopf nur auf dem Handy */
 .kontakt-zeile { display: none; }
-@media (max-width: 700px) {
-  .kontakt-zeile { display: block; }
-}
 
 #hinweis {
   position: fixed;
@@ -692,12 +689,11 @@ body.schrift-sehr { font-size: 24px; }
   .kontakt-link { display: block; text-align: center; }
 }
 
-/* Barrierefrei-Knopf auf dem Handy: nur das Symbol, näher am Rand */
+/* Handy */
 @media (max-width: 700px) {
-  .barriere-leiste {
-    top: auto;
-    bottom: 24px;
-  }
+  .kontakt-zeile { display: block; }
+
+  .barriere-leiste { top: auto; bottom: 24px; }
   .darstellung-auf {
     min-width: 44px;
     width: 44px;
@@ -707,16 +703,11 @@ body.schrift-sehr { font-size: 24px; }
   }
   .darstellung-auf span { display: none; }
   .darstellung-auf svg { width: 22px; height: 22px; }
-  #darstellung-feld {
-    top: auto;
-    bottom: 0;
-  }
+  #darstellung-feld { top: auto; bottom: 0; }
   .innen { margin-right: 56px; }
   .unten { padding-bottom: 84px; }
-}
 
-/* Handy: zuerst der Flur, der Text kommt gerade darüber, ohne runde Karte */
-@media (max-width: 700px) {
+  /* Hero: Flur zuerst, Text darüber, rechts bleibt ein Streifen */
   .auftakt { padding: 0 0 18px; }
   .auftakt .innen {
     margin-left: 0;
@@ -744,14 +735,13 @@ body.schrift-sehr { font-size: 24px; }
   }
   .satz {
     position: relative;
-    margin: -120px 0 0;
+    margin: -56px 56px 0 18px;
     background: #F8F1EA;
-    padding: 26px 18px 0;
+    padding: 22px 0 0 18px;
   }
-}
+  .satz h1 { margin-top: 0; }
 
-/* Handy: ein Begrüßungswort nach dem anderen, ruhig ausgewechselt */
-@media (max-width: 700px) {
+  /* Ein Begrüßungswort nach dem anderen */
   .gruss-band .gruss {
     position: relative;
     height: 52px;
@@ -778,6 +768,42 @@ body.schrift-sehr { font-size: 24px; }
   .gruss-band .gruss [lang="fr"] { animation-delay: 5s; }
   .gruss-band .gruss [lang="ar"] { animation-delay: 7.5s; }
   .gruss-band .gruss [lang="ru"] { animation-delay: 10s; }
+
+  body.wenig-bewegung .gruss-band .gruss {
+    height: auto;
+    font-size: 20px;
+    line-height: 1.5;
+    overflow: visible;
+  }
+  body.wenig-bewegung .gruss-band .gruss-punkt { display: inline; }
+  body.wenig-bewegung .gruss-band .gruss [lang] {
+    position: static;
+    opacity: 1;
+    filter: none;
+    animation: none;
+    white-space: nowrap;
+  }
+
+  /* Arzttext und Wartezimmerfoto verzahnt */
+  .kennen-zeile { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .kennen-text { display: contents; }
+  .kennen-text h2 { order: 1; }
+  .kennen-text p:first-of-type { order: 2; margin-bottom: 0; }
+  .kennen-bild {
+    order: 3;
+    margin: 16px -56px 18px -18px;
+    width: auto;
+    max-width: none;
+    flex: none;
+  }
+  .kennen-bild img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+  }
+  .kennen-text p:last-of-type { order: 4; margin-top: 0; }
 }
 
 @keyframes gruss-wechsel {
@@ -802,50 +828,10 @@ body.schrift-sehr { font-size: 24px; }
   }
 }
 
-@media (max-width: 700px) {
-  body.wenig-bewegung .gruss-band .gruss {
-    height: auto;
-    font-size: 20px;
-    line-height: 1.5;
-    overflow: visible;
-  }
-  body.wenig-bewegung .gruss-band .gruss-punkt { display: inline; }
-  body.wenig-bewegung .gruss-band .gruss [lang] {
-    position: static;
-    opacity: 1;
-    filter: none;
-    animation: none;
-    white-space: nowrap;
-  }
-}
-
-/* Handy: Arzttext und Wartezimmerfoto verzahnt */
-@media (max-width: 700px) {
-  .kennen-zeile { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
-  .kennen-text { display: contents; }
-  .kennen-text h2 { order: 1; }
-  .kennen-text p:first-of-type { order: 2; margin-bottom: 0; }
-  .kennen-bild {
-    order: 3;
-    margin: 16px -56px 18px -18px;
-    width: auto;
-    max-width: none;
-    flex: none;
-  }
-  .kennen-bild img {
-    width: 100%;
-    height: 210px;
-    object-fit: cover;
-    object-position: center 35%;
-    display: block;
-  }
-  .kennen-text p:last-of-type { order: 4; margin-top: 0; }
-}
-
 
 body.ohne-hinweis .demo-hinweis { display: none; }
 
-/* ----- Analyse, später dazugekommen ----- */
+/* Analyse-Seite */
 
 .lese { width: 40rem; max-width: 92%; margin: 0 auto; padding: 32px 0 70px; }
 .lese .oben {
@@ -861,6 +847,9 @@ body.ohne-hinweis .demo-hinweis { display: none; }
 .punkt { padding: 36px 0 8px; border-top: 1px solid #e4d8ce; margin-top: 32px; }
 .verweis { margin-top: 20px; padding-left: 12px; border-left: 2px solid #8A4B55; }
 .quelle { color: #6a5a56; margin-top: 12px; }
+.quelle-stand { margin-top: 40px; }
+.versteckt { display: none; }
+.danke-zeile { font-size: 20px; margin: 0 0 8px; }
 
 .vergleich { margin-top: 18px; }
 .wahl-zeile { margin-bottom: 18px; }
