@@ -92,11 +92,12 @@
 <section class="streifen streifen-termin" id="demo">
   <div class="innen">
     <div class="demo-kasten">
-      <h2>Demo: So buchen Ihre Patientinnen einen Termin</h2>
-      <p>Sehen Sie sich den Ablauf in einer kurzen Demo an, oder probieren Sie ihn selbst aus. Ihre Patientin wählt ihr Anliegen, Tag und Uhrzeit, trägt Name und Telefon ein und kann auf Wunsch einen Anamnesebogen online ausfüllen. Zum Schluss sieht sie eine Bestätigung.</p>
+      <h2>Ein kurzer Film zur Terminbuchung</h2>
+      <p>Hier sehen Sie, wie eine Patientin online einen Termin bucht. Sie müssen nichts tun. Sie schauen nur zu.</p>
+      <p>Oder Sie klicken auf „Selbst ausprobieren“ und gehen die Schritte selbst durch.</p>
       <p><b>Es wird kein echter Termin gebucht.</b></p>
       <p class="demo-knoepfe">
-        <button type="button" class="knopf knopf-gross demo-auf">Demo: So buchen Ihre Patientinnen einen Termin</button>
+        <button type="button" class="knopf knopf-gross demo-auf"><span class="abspiel" aria-hidden="true">▶</span> Film ansehen: So läuft eine Terminbuchung ab</button>
         <button type="button" class="knopf-leise termin-auf">Selbst ausprobieren</button>
       </p>
       <p class="anruf-hinweis">Lieber anrufen? <a href="tel:+4920369029">0203 69029</a></p>
@@ -128,6 +129,7 @@
         <dt>Mi, Fr</dt><dd>8:30 – 12:00 Uhr</dd>
       </dl>
       <p class="notfall">Außerhalb der Sprechzeiten: ärztlicher Bereitschaftsdienst 116&nbsp;117, im Notfall 112.</p>
+      <p class="quelle-satz">Angaben aus dem Google-Unternehmensprofil, von der Praxis noch nicht bestätigt. Bei <a href="https://duisburg-libersave.de/merchants/praxis-dr-ihsan-osseiran-74a26e7b53e966f8" target="_blank" rel="noopener">Libersave</a> stehen abweichende Zeiten: Mo–Fr 8:30–13 und 14:30–18 Uhr, Sa/So 8:30–11 Uhr.</p>
 
       <h2 class="sprachen-kopf">Wir sprechen Ihre Sprache</h2>
       <ul class="sprachsaetze">
@@ -136,6 +138,7 @@
         <li lang="ar" dir="rtl">يمكننا التحدث معكِ بالعربية.</li>
         <li lang="ru">Мы можем говорить с вами по-русски.</li>
       </ul>
+      <p class="quelle-satz">Angaben aus öffentlichen Arztverzeichnissen (<a href="https://www.arzt-auskunft.de/arzt/frauenheilkunde-und-geburtshilfe/duisburg/dr-med-ihsan-osseiran-4470719" target="_blank" rel="noopener">Arzt-Auskunft</a>, <a href="https://www.medvergleich.de/herr-ihsan-osseiran-frauenaerzte-duisburg-A721605.html" target="_blank" rel="noopener">medvergleich</a>), von der Praxis noch nicht bestätigt.</p>
     </div>
     <div class="ort-spalte" id="anfahrt">
       <h2>Unsere Praxis</h2>
@@ -154,9 +157,10 @@
 <footer class="unten">
   <div class="innen">
     <p class="gruss"><span lang="de">Bis bald</span> · <span lang="en">See you soon</span> · <span lang="fr">À bientôt</span> · <span lang="ar" dir="rtl">إلى اللقاء</span> · <span lang="ru">До встречи</span></p>
-    <p><a class="kontakt-link" href="kontakt.vcf" download="Praxis-Osseiran.vcf">Kontakt aufs Handy speichern</a></p>
+    <p class="kontakt-zeile"><a class="kontakt-link" href="kontakt.vcf" download="Praxis-Osseiran.vcf">Kontakt aufs Handy speichern</a></p>
     <p>Praxis Dr. Osseiran, Duisburg · <a href="#" data-demo="impressum">Impressum</a> · <a href="#" data-demo="datenschutz">Datenschutz</a></p>
     <p class="bild-hinweis"><b>Dieser Entwurf dient nur zu Vorzeigezwecken.</b> Die Bilder sind kostenlose Fotos von Pexels und stehen nur als Platzhalter da, bis die Praxis eigene Fotos liefert. Flur: <a href="https://www.pexels.com/photo/ligths-in-empty-corridor-16571744/" target="_blank" rel="noopener">Yusuf Çelik</a>. Wartebereich: <a href="https://www.pexels.com/photo/modern-office-waiting-area-with-chairs-and-plant-29637410/" target="_blank" rel="noopener">Renee B</a>. Schwangerschaft: <a href="https://www.pexels.com/photo/serene-pregnant-woman-by-sunlit-window-32592287/" target="_blank" rel="noopener">Pexels-Foto 32592287</a>.</p>
+    <p class="bild-hinweis">Sprachen und Sprechzeiten stammen aus öffentlichen Verzeichnissen und sind von der Praxis noch nicht bestätigt. Sprachen (Arabisch, Englisch, Französisch, Russisch): <a href="https://www.arzt-auskunft.de/arzt/frauenheilkunde-und-geburtshilfe/duisburg/dr-med-ihsan-osseiran-4470719" target="_blank" rel="noopener">Arzt-Auskunft</a> und <a href="https://www.medvergleich.de/herr-ihsan-osseiran-frauenaerzte-duisburg-A721605.html" target="_blank" rel="noopener">medvergleich</a>. Sprechzeiten: Google-Unternehmensprofil; bei <a href="https://duisburg-libersave.de/merchants/praxis-dr-ihsan-osseiran-74a26e7b53e966f8" target="_blank" rel="noopener">Libersave</a> stehen abweichende Zeiten.</p>
   </div>
 </footer>
 
@@ -221,12 +225,13 @@
 
 <!-- Demo zum Anschauen: läuft von selbst, nichts ist anklickbar -->
 <dialog id="demo-fenster" aria-labelledby="demo-titel">
-  <p class="t-demo">Demo – es wird kein echter Termin gebucht</p>
+  <p class="d-film" id="d-film">Das ist ein kurzer Film. Sie müssen nichts tun. Schauen Sie einfach zu.</p>
+  <p class="t-demo">Es wird kein echter Termin gebucht.</p>
   <div class="t-kopf">
-    <h2 id="demo-titel" tabindex="-1">So buchen Ihre Patientinnen einen Termin</h2>
+    <h2 id="demo-titel" tabindex="-1">So läuft eine Terminbuchung ab</h2>
     <button type="button" class="t-zu">Schließen</button>
   </div>
-  <p class="t-schritt" id="d-zaehler">Schritt 1 von 5</p>
+  <p class="d-stand" id="d-zaehler">Schritt 1 von 5</p>
   <p class="d-zeile" id="d-zeile" aria-live="polite"></p>
   <div class="d-buehne" id="d-buehne" aria-hidden="true">
     <span class="d-zeiger" id="d-zeiger"></span>
@@ -272,7 +277,7 @@
     <button type="button" class="knopf" id="d-weiter">Weiter</button>
   </div>
   <div class="t-fuss">
-    <span>Selbst ausprobieren? Schließen Sie die Demo und klicken Sie auf „Termin“.</span>
+    <span>Wollen Sie es selbst versuchen? Schließen Sie den Film und klicken Sie auf „Selbst ausprobieren“.</span>
   </div>
 </dialog>
 

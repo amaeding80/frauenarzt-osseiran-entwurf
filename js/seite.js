@@ -333,6 +333,9 @@ function demoAuf() {
   demoFenster.className = ruhig ? 'ruhig' : ''
   document.getElementById('d-an').hidden = ruhig
   document.getElementById('d-ruhig').hidden = !ruhig
+  document.getElementById('d-film').textContent = ruhig
+    ? 'Das sind einzelne Schritte. Klicken Sie auf Weiter. Sie müssen nichts ausfüllen.'
+    : 'Das ist ein kurzer Film. Sie müssen nichts tun. Schauen Sie einfach zu.'
   fensterOeffnen(demoFenster)
   document.getElementById('demo-titel').focus()
   if (ruhig) {
