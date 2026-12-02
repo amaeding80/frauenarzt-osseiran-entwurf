@@ -25,3 +25,7 @@ Nicht mehr auf der Seite (falsches Geschlecht bzw. typische Stockfoto-Pose):
 
 Die früheren Fotos aus dem Google-Unternehmensprofil (arzt, empfang, wartebereich, schild-*)
 werden auf der Seite nicht verwendet: störende Details oder unsaubere Ausschnitte.
+
+flur-hero.webp (Hero, Hochformat)
+  Pexels 16571744, Yusuf Çelik. Neuer Zuschnitt des Originals: ganze Pflanze samt Spitze, ohne Ausgangsschild.
+flur.webp wird nicht mehr verwendet.

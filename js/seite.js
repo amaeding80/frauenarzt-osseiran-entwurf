@@ -76,26 +76,67 @@ document.querySelectorAll('a[href="#"]').forEach(function (a) {
   }
 })
 
-// Termin-Demo, sendet nichts
-var grund = '', zeitText = ''
-var anliegen = document.getElementById('anliegen')
-var kalender = document.getElementById('kalender')
+// Termin-Demo als Fenster, sendet nichts
+var fenster = document.getElementById('termin-fenster')
+var grund = '', zeitText = '', schritt = 1
 var woche = document.getElementById('woche')
-var angaben = document.getElementById('angaben')
-var ok = document.getElementById('ok')
-if (anliegen) {
-  anliegen.querySelectorAll('button').forEach(function (b) {
+var titel = ['Worum geht es bei Ihnen?', 'Welcher Tag und welche Uhrzeit passt?', 'Name und Telefon', 'Ihr Termin ist vorgemerkt']
+
+function schrittZeigen(n) {
+  schritt = n
+  for (var i = 1; i <= 4; i++) document.getElementById('s' + i).hidden = (i !== n)
+  document.getElementById('termin-titel').textContent = titel[n - 1]
+  document.getElementById('t-schritt').textContent = n < 4 ? 'Schritt ' + n + ' von 3' : 'Fertig'
+  document.getElementById('t-schritt').hidden = (n === 4)
+  document.getElementById('t-zurueck').hidden = (n === 1 || n === 4)
+  document.getElementById('t-fehler').textContent = ''
+  fenster.scrollTop = 0
+  document.getElementById('termin-titel').focus()
+}
+
+function fensterAuf() {
+  grund = ''
+  zeitText = ''
+  fenster.querySelectorAll('#s1 button').forEach(function (x) { x.className = '' })
+  schrittZeigen(1)
+  if (fenster.showModal) fenster.showModal()
+  else fenster.setAttribute('open', '')
+  document.documentElement.classList.add('t-offen')
+}
+
+if (fenster) {
+  document.querySelectorAll('.termin-auf').forEach(function (b) { b.onclick = fensterAuf })
+  fenster.querySelectorAll('.t-zu').forEach(function (b) {
+    b.onclick = function () { fenster.close() }
+  })
+  document.getElementById('t-ende').onclick = function () { fenster.close() }
+  // Klick neben das Fenster schließt, Esc schließt von selbst
+  fenster.onclick = function (e) { if (e.target === fenster) fenster.close() }
+  fenster.onclose = function () { document.documentElement.classList.remove('t-offen') }
+  document.getElementById('t-zurueck').onclick = function () { schrittZeigen(schritt - 1) }
+
+  fenster.querySelectorAll('#s1 button').forEach(function (b) {
     b.onclick = function () {
-      anliegen.querySelectorAll('button').forEach(function (x) { x.className = '' })
       b.className = 'aktiv'
       grund = b.getAttribute('data-grund')
       kalenderBauen()
-      kalender.hidden = false
-      angaben.hidden = true
-      if (ok) ok.hidden = true
-      kalender.scrollIntoView({ block: 'start' })
+      schrittZeigen(2)
     }
   })
+
+  document.getElementById('senden').onclick = function () {
+    var name = document.getElementById('name').value.trim()
+    var tel = document.getElementById('telefon').value.trim()
+    if (!name || !tel) {
+      document.getElementById('t-fehler').textContent = 'Bitte tragen Sie Name und Telefon ein.'
+      document.getElementById(name ? 'telefon' : 'name').focus()
+      return
+    }
+    document.getElementById('ok-grund').textContent = grund
+    document.getElementById('ok-zeit').textContent = zeitText
+    document.getElementById('ok-wer').textContent = name + ', ' + tel
+    schrittZeigen(4)
+  }
 }
 
 function kalenderBauen() {
@@ -111,9 +152,8 @@ function kalenderBauen() {
     var wd = d.getDay()
     if (plan[wd]) {
       tage.push({
-        kopf: wt[wd] + ', ' + d.getDate() + '. ' + mon[d.getMonth()].slice(0,3) + '.',
-        zeiten: plan[wd],
-        wert: wt[wd] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.'
+        kopf: wt[wd] + ', ' + d.getDate() + '. ' + mon[d.getMonth()].slice(0, 3) + '.',
+        zeiten: plan[wd]
       })
     }
     d.setDate(d.getDate() + 1)
@@ -131,13 +171,9 @@ function kalenderBauen() {
       kn.type = 'button'
       kn.className = 'stunde'
       kn.textContent = z + ' Uhr'
-      kn.setAttribute('data-zeit', t.kopf + ', ' + z + ' Uhr')
       kn.onclick = function () {
-        woche.querySelectorAll('.stunde').forEach(function (x) { x.className = 'stunde' })
-        kn.className = 'stunde aktiv'
-        zeitText = kn.getAttribute('data-zeit')
-        angaben.hidden = false
-        if (ok) ok.hidden = true
+        zeitText = t.kopf + ', ' + z + ' Uhr'
+        schrittZeigen(3)
         document.getElementById('name').focus()
       }
       spalte.appendChild(kn)
@@ -145,23 +181,6 @@ function kalenderBauen() {
     woche.appendChild(spalte)
   })
 }
-
-var senden = document.getElementById('senden')
-if (senden) {
-  senden.onclick = function () {
-    var name = document.getElementById('name').value.trim()
-    var tel = document.getElementById('telefon').value.trim()
-    if (!name) { document.getElementById('name').focus(); return }
-    if (!tel) { document.getElementById('telefon').focus(); return }
-    document.getElementById('ok-grund').textContent = grund
-    document.getElementById('ok-zeit').textContent = zeitText
-    document.getElementById('ok-wer').textContent = name + ', ' + tel
-    ok.hidden = false
-      ok.scrollIntoView({ block: 'start' })
-    ok.focus()
-  }
-}
-
 
 // Menü auf dem Handy
 var menuAuf = document.querySelector('.menu-auf')

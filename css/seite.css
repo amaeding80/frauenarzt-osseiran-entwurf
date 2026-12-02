@@ -118,11 +118,13 @@ select:focus-visible {
   align-items: center;
 }
 .oben-rechts a:hover { color: #8A4B55; }
+.tel-kurz { display: none; }
 .oben-rechts .knopf {
   color: #F8F1EA;
   background: #8A4B55;
   padding: 0 16px;
   min-height: 40px;
+  font-size: 17px;
 }
 .oben-rechts .knopf:hover { background: #3A2D2B; color: #F8F1EA; }
 .menu-auf {
@@ -143,12 +145,14 @@ select:focus-visible {
   background: #8A4B55;
   color: #F8F1EA;
   text-decoration: none;
+  font: inherit;
   font-weight: 600;
   padding: 10px 18px;
   min-height: 44px;
   border: 0;
   cursor: pointer;
 }
+.knopf-gross { font-size: 20px; padding: 14px 22px; min-height: 56px; text-align: left; }
 .knopf:hover { background: #3A2D2B; color: #F8F1EA; }
 
 /* Barrierefrei: fest am rechten Rand, mittig, bleibt beim Scrollen */
@@ -215,47 +219,206 @@ select:focus-visible {
 }
 
 /* Kopfbereich: Headline zuerst, Bild daneben */
-.auftakt { padding: 24px 0 28px; }
+.auftakt { padding: 30px 0 36px; }
 .auftakt-zeile {
   display: flex;
-  gap: 36px;
+  gap: 48px;
   align-items: center;
 }
 .satz { flex: 1; min-width: 0; }
-.auftakt-wege { margin: 16px 0 0; }
-.auftakt-wege .knopf { margin-right: 16px; }
-.auftakt-wege a { font-weight: 600; }
-.auftakt-bild { flex: 1; min-width: 0; margin: 0; }
+.auftakt h1 { font-size: 46px; line-height: 1.15; margin-bottom: 14px; }
+.unterzeile { font-size: 21px; margin: 0 0 22px; max-width: 34rem; }
+.auftakt-wege { margin: 0; }
+.auftakt-wege .knopf { margin: 0 18px 8px 0; }
+.auftakt-wege a { font-weight: 600; white-space: nowrap; }
+.punkte { list-style: none; margin: 26px 0 0; padding: 0; max-width: 34rem; }
+.punkte li {
+  margin: 0 0 8px;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid #8A4B55;
+}
+.auftakt-bild { width: 410px; flex: none; margin: 0; }
 .auftakt-bild img {
   display: block;
   width: 100%;
-  height: 340px;
+  height: 500px;
   object-fit: cover;
-  object-position: 70% 50%;
+  object-position: center top;
 }
 
 .streifen, .auftakt { scroll-margin-top: 64px; }
 .streifen {
   background: #F3E6DF;
-  padding: 28px 0;
+  padding: 34px 0;
 }
 .streifen-hell { background: #F8F1EA; }
 .streifen-termin { background: #F1E0DA; }
 
-.kacheln { margin: 4px 0 8px; }
-.kacheln div {
-  display: inline-block;
-  vertical-align: top;
-  width: 31%;
-  margin: 0 3% 16px 0;
-  background: #FDF8F3;
-  border: 1px solid #e0d0c8;
-  padding: 16px 16px 8px;
+/* Anliegen als Sätze der Patientin, Bild daneben */
+.anliegen-zeile {
+  display: flex;
+  gap: 44px;
+  align-items: stretch;
 }
-.kacheln div:nth-child(3n) { margin-right: 0; }
-.kacheln h3 { margin-bottom: 6px; }
-.kachel-satz { margin: 0 0 16px; }
-#leistungen .kennen-zeile { margin-top: 4px; }
+.anliegen-bild { width: 36%; flex: none; margin: 0; }
+.anliegen-bild img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  object-fit: cover;
+  object-position: 30% 50%;
+}
+.anliegen-text { flex: 1; min-width: 0; }
+.saetze { list-style: none; margin: 4px 0 14px; padding: 0; }
+.saetze li { padding: 12px 0; border-top: 1px solid #dcc9bf; }
+.saetze li:last-child { border-bottom: 1px solid #dcc9bf; }
+.saetze b { display: block; font-size: 20px; color: #6f3a44; margin-bottom: 2px; }
+.kachel-satz { margin: 0 0 14px; }
+
+/* Demo-Bereich */
+.demo-kasten {
+  max-width: 44rem;
+  padding: 24px 26px 20px;
+  background: #FDF8F3;
+  border: 2px dashed #8A4B55;
+}
+.demo-kasten h2 { font-size: 26px; }
+.anruf-hinweis { margin: 12px 0 0; font-size: 17px; }
+.demo-kasten .knopf-gross { margin-top: 6px; }
+
+/* Termin-Fenster */
+html.t-offen { overflow: hidden; }
+#termin-fenster {
+  border: 0;
+  padding: 0;
+  width: 36rem;
+  max-width: 94%;
+  max-height: 92%;
+  overflow: auto;
+  background: #F8F1EA;
+  color: #3A2D2B;
+}
+#termin-fenster::backdrop { background: rgba(58, 45, 43, .55); }
+.t-demo {
+  margin: 0;
+  padding: 11px 22px;
+  background: #3A2D2B;
+  color: #F8F1EA;
+  font-weight: 600;
+}
+.t-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 22px 0;
+}
+.t-kopf h2 { font-size: 24px; margin: 0; }
+.t-kopf h2:focus { outline: none; }
+.t-zu {
+  flex: none;
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  border: 1px solid #c4a094;
+  color: #3A2D2B;
+  padding: 6px 12px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.t-zu:hover { border-color: #8A4B55; color: #8A4B55; }
+.t-schritt { margin: 6px 22px 0; color: #6a5a56; font-size: 16px; }
+.t-inhalt { padding: 14px 22px 6px; }
+.t-fuss {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 22px 18px;
+  font-size: 16px;
+}
+#t-zurueck {
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  color: #8A4B55;
+  text-decoration: underline;
+  padding: 10px 0;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.anliegen button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: #FDF8F3;
+  border: 1px solid #c4a094;
+  color: #3A2D2B;
+  padding: 11px 14px;
+  margin: 0 0 8px;
+  min-height: 50px;
+  cursor: pointer;
+}
+.anliegen button:after { content: "→"; margin-left: 10px; font-weight: 600; }
+.anliegen button:hover { background: #ead6ce; border-color: #8A4B55; color: #8A4B55; }
+.anliegen button:active,
+.anliegen button.aktiv {
+  font-weight: 600;
+  color: #F8F1EA;
+  background: #8A4B55;
+  border-color: #8A4B55;
+}
+
+.woche { margin: 0 0 10px; }
+.tagspalte { display: inline-block; vertical-align: top; width: 23.5%; margin-right: 1.5%; }
+.tagspalte strong {
+  display: block;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #3A2D2B;
+  font-size: 16px;
+}
+.stunde {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
+  background: #FDF8F3;
+  border: 1px solid #c4a094;
+  color: #3A2D2B;
+  padding: 8px 8px;
+  margin: 0 0 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.stunde:hover { background: #ead6ce; border-color: #8A4B55; color: #8A4B55; }
+
+.angaben label { display: block; margin: 0 0 12px; }
+.angaben input {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: #3A2D2B;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid #3A2D2B;
+  margin-top: 5px;
+  padding: 8px 0;
+  min-height: 46px;
+}
+#t-fehler { margin: 0 0 8px; font-weight: 600; color: #7a2a35; min-height: 1.5em; }
+#s4 dt { font-size: 16px; color: #6a5a56; }
+#s4 dd { margin: 0 0 8px; }
+#s4 .knopf { margin-top: 8px; }
+
+.kennen-zeile { margin-top: 4px; }
 
 .termin-ablauf { max-width: 40rem; }
 .buchung { max-width: 36rem; margin-top: 8px; }
@@ -382,18 +545,13 @@ select:focus-visible {
 .kartenplatz p { margin: 0 0 8px; }
 
 .unten {
-  padding: 14px 0 22px;
+  padding: 16px 0 24px;
   border-top: 1px solid #e4d8ce;
   font-size: 15px;
 }
-.unten-zeile {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 20px;
-}
+.unten p { margin: 0 0 8px; max-width: 60rem; }
 .unten a { color: #3A2D2B; }
-.bild-hinweis { color: #6a5a56; }
+.bild-hinweis { color: #5a4a46; }
 
 #hinweis {
   position: fixed;
@@ -417,8 +575,10 @@ body.kontrast .oben,
 body.kontrast .streifen,
 body.kontrast .streifen-hell,
 body.kontrast .streifen-termin,
-body.kontrast .kacheln div,
-body.kontrast .kartenplatz { background: #fff; }
+body.kontrast .demo-kasten,
+body.kontrast #termin-fenster,
+body.kontrast .kartenplatz { background: #fff; color: #111; }
+body.kontrast .saetze b { color: #111; }
 body.kontrast a { color: #6B1F2C; }
 body.kontrast .knopf,
 body.kontrast .senden,
@@ -440,21 +600,6 @@ body.schrift-sehr { font-size: 24px; }
   .innen { margin-left: 28px; margin-right: 100px; width: auto; max-width: none; }
 }
 
-@media (max-width: 800px) {
-  .innen { width: auto; max-width: none; margin: 0 18px; margin-right: 72px; }
-  .auftakt-zeile, .kennen-zeile, .schluss-zeile { display: block; }
-  .auftakt-bild { margin-top: 16px; }
-  .auftakt-bild img { height: 220px; }
-  .kennen-bild { margin-top: 16px; }
-  .kennen-bild img { height: 220px; }
-  .kacheln div { width: 47%; margin: 0 3% 14px 0; }
-  .kacheln div:nth-child(3n) { margin-right: 3%; }
-  .kacheln div:nth-child(2n) { margin-right: 0; }
-  .ort-spalte { margin-top: 22px; }
-  .ort-spalte:first-child { margin-top: 0; }
-  h1 { font-size: 26px; }
-}
-
 @media (max-width: 900px) {
   .menu-auf { display: inline-flex; align-items: center; }
   .menu {
@@ -470,21 +615,57 @@ body.schrift-sehr { font-size: 24px; }
   .menu.offen { display: block; }
   .menu a { display: block; margin: 0; padding: 10px 0; min-height: 44px; }
   .oben { position: sticky; }
-  .kacheln div { width: 47%; margin: 0 3% 14px 0; }
-  .kacheln div:nth-child(3n) { margin-right: 3%; }
-  .kacheln div:nth-child(2n) { margin-right: 0; }
+  .auftakt-zeile, .anliegen-zeile { gap: 28px; }
+  .auftakt h1 { font-size: 38px; }
+  .auftakt-bild { width: 300px; }
+  .auftakt-bild img { height: 460px; }
+  .anliegen-bild { width: 32%; }
+  .kennen-zeile, .schluss-zeile { display: block; }
+  .kennen-bild { margin-top: 16px; }
+  .kennen-bild img { height: 260px; }
+  .ort-spalte { margin-top: 22px; }
+  .ort-spalte:first-child { margin-top: 0; }
   .barriere-leiste { top: 50%; }
   .darstellung-auf { min-width: 56px; padding: 6px 6px 6px 7px; font-size: 11px; }
   .darstellung-auf svg { width: 26px; height: 26px; }
   #darstellung-feld { width: 13rem; }
 }
 
+@media (max-width: 800px) {
+  .innen { width: auto; max-width: none; margin: 0 18px; margin-right: 72px; }
+  .auftakt h1 { font-size: 34px; }
+  .unterzeile { font-size: 19px; }
+  .streifen { padding: 26px 0; }
+}
+
 @media (max-width: 620px) {
   body { font-size: 17px; }
   .oben { font-size: 16px; }
   .name { font-size: 16px; }
-  .oben-rechts .oben-tel { display: none; }
-  .kacheln div { width: 100%; margin: 0 0 10px; }
+  .nur-gross { display: none; }
+  .oben .innen { margin-right: 18px; }
+  .oben-zeile { gap: 8px; }
+  .oben-rechts { gap: 8px; }
+  .oben-rechts .tel-zahl { display: none; }
+  .oben-rechts .tel-kurz { display: inline; }
+  .oben-rechts .knopf { padding: 0 12px; font-size: 16px; }
+  .menu-auf { padding: 6px 10px; }
+  .auftakt-zeile, .anliegen-zeile { display: block; }
+  .auftakt-bild { width: auto; margin-top: 22px; }
+  .auftakt-bild img { height: 300px; object-position: center top; }
+  .anliegen-bild { width: auto; margin-bottom: 22px; }
+  .anliegen-bild img { height: 240px; min-height: 0; }
+  .auftakt { padding: 22px 0 26px; }
+  .auftakt h1 { font-size: 32px; }
+  .auftakt-wege .knopf { margin: 0 16px 8px 0; }
+  .demo-kasten { padding: 18px 16px 16px; }
+  .demo-kasten h2 { font-size: 22px; }
+  .knopf-gross { font-size: 18px; width: 100%; }
+  .tagspalte { width: 48.5%; margin-right: 1.5%; }
+  #termin-fenster { width: 100%; max-width: 100%; height: 100%; max-height: 100%; }
+  .t-demo, .t-kopf, .t-inhalt, .t-fuss { padding-left: 16px; padding-right: 16px; }
+  .t-schritt { margin-left: 16px; margin-right: 16px; }
+  .t-kopf h2 { font-size: 21px; }
 }
 
 body.ohne-hinweis .demo-hinweis { display: none; }
