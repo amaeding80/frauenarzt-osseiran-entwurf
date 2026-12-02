@@ -386,3 +386,43 @@ if (menuAuf && menu) {
     }
   })
 }
+
+
+// Wischreihen auf dem Handy: Knopf blättert weiter, am Ende zurück zur ersten Karte
+function wischEinrichten(knopf) {
+  var reihe = document.getElementById(knopf.getAttribute('aria-controls'))
+  if (!reihe) return
+  function amEnde() {
+    return reihe.scrollLeft + reihe.clientWidth >= reihe.scrollWidth - 10
+  }
+  function stand() {
+    var ende = amEnde() && reihe.scrollLeft > 8
+    knopf.textContent = ende ? 'Zurück' : 'Wischen'
+    knopf.setAttribute('aria-label', ende ? 'Zurück zur ersten Karte' : 'Weiter zur nächsten Karte')
+  }
+  function gleiten(nach) {
+    var ruhig = document.body.classList.contains('wenig-bewegung') ||
+      (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+    reihe.scrollTo({ left: nach, behavior: ruhig ? 'auto' : 'smooth' })
+  }
+  knopf.onclick = function () {
+    if (amEnde() && reihe.scrollLeft > 8) {
+      gleiten(0)
+      return
+    }
+    var karte = reihe.querySelector('.wisch-karte')
+    var schritt = karte ? karte.offsetWidth + 12 : Math.max(120, reihe.clientWidth * 0.8)
+    gleiten(reihe.scrollLeft + schritt)
+  }
+  reihe.addEventListener('scroll', stand)
+  reihe.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return
+    e.preventDefault()
+    var karte = reihe.querySelector('.wisch-karte')
+    var schritt = karte ? karte.offsetWidth + 12 : 160
+    if (e.key === 'ArrowRight') gleiten(reihe.scrollLeft + schritt)
+    else gleiten(Math.max(0, reihe.scrollLeft - schritt))
+  })
+  stand()
+}
+document.querySelectorAll('.wisch-knopf').forEach(wischEinrichten)
