@@ -231,12 +231,7 @@ select:focus-visible {
 .auftakt-wege { margin: 0; }
 .auftakt-wege .knopf { margin: 0 18px 8px 0; }
 .auftakt-wege a { font-weight: 600; white-space: nowrap; }
-.punkte { list-style: none; margin: 26px 0 0; padding: 0; max-width: 34rem; }
-.punkte li {
-  margin: 0 0 8px;
-  padding: 2px 0 2px 12px;
-  border-left: 3px solid #8A4B55;
-}
+.auftakt-klein { margin: 18px 0 0; max-width: 34rem; font-size: 17px; color: #5a4a46; }
 .auftakt-bild { width: 410px; flex: none; margin: 0; }
 .auftakt-bild img {
   display: block;
@@ -270,11 +265,34 @@ select:focus-visible {
   object-position: 30% 50%;
 }
 .anliegen-text { flex: 1; min-width: 0; }
-.saetze { list-style: none; margin: 4px 0 14px; padding: 0; }
-.saetze li { padding: 12px 0; border-top: 1px solid #dcc9bf; }
-.saetze li:last-child { border-bottom: 1px solid #dcc9bf; }
-.saetze b { display: block; font-size: 20px; color: #6f3a44; margin-bottom: 2px; }
-.kachel-satz { margin: 0 0 14px; }
+.anliegen-text p { margin: 0 0 14px; font-size: 19px; line-height: 1.6; }
+.anliegen-text .kachel-satz { font-size: 17px; color: #5a4a46; }
+.anliegen-text b { color: #6f3a44; font-weight: 600; }
+
+/* Willkommen in den Sprachen der Praxis, kommt auf der Seite immer wieder vor */
+.gruss { margin: 0; color: #6f3a44; font-size: 24px; line-height: 1.5; }
+.gruss span { display: inline-block; white-space: nowrap; }
+.gruss:lang(ar), .gruss [lang="ar"] { font-size: 1.15em; }
+.gruss-klein { font-size: 18px; margin: 16px 0 4px; }
+.gruss-band {
+  padding: 18px 0 16px;
+  text-align: center;
+  background: #FDF8F3;
+  border-top: 1px solid #e4d8ce;
+  border-bottom: 1px solid #e4d8ce;
+}
+.gruss-satz { margin: 2px 0 0; font-size: 17px; color: #5a4a46; }
+
+/* von Hand gezogener Strich unter den Überschriften */
+main h2:after, .t-kopf h2:after, .d-titel:after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 8px;
+  margin-top: 4px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='8' viewBox='0 0 90 8'%3E%3Cpath d='M2 5 C14 2 28 7 44 4 S72 3 88 4' fill='none' stroke='%23b07a82' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;
+}
+.sprachen-kopf:after { margin-bottom: 6px; }
 
 /* Demo-Bereich */
 .demo-kasten {
@@ -284,22 +302,34 @@ select:focus-visible {
   border: 2px dashed #8A4B55;
 }
 .demo-kasten h2 { font-size: 26px; }
-.anruf-hinweis { margin: 12px 0 0; font-size: 17px; }
-.demo-kasten .knopf-gross { margin-top: 6px; }
+.demo-knoepfe { margin: 6px 0 0; }
+.demo-knoepfe button { margin: 0 14px 10px 0; }
+.knopf-leise {
+  font: inherit;
+  font-weight: 600;
+  background: none;
+  color: #6f3a44;
+  border: 1px solid #8A4B55;
+  padding: 10px 18px;
+  min-height: 56px;
+  cursor: pointer;
+}
+.knopf-leise:hover { background: #ead6ce; }
+.anruf-hinweis { margin: 8px 0 0; font-size: 17px; }
 
-/* Termin-Fenster */
+/* Fenster: Termin zum Ausprobieren und Demo zum Anschauen */
 html.t-offen { overflow: hidden; }
-#termin-fenster {
+#termin-fenster, #demo-fenster {
   border: 0;
   padding: 0;
-  width: 36rem;
+  width: 38rem;
   max-width: 94%;
   max-height: 92%;
   overflow: auto;
   background: #F8F1EA;
   color: #3A2D2B;
 }
-#termin-fenster::backdrop { background: rgba(58, 45, 43, .55); }
+#termin-fenster::backdrop, #demo-fenster::backdrop { background: rgba(58, 45, 43, .55); }
 .t-demo {
   margin: 0;
   padding: 11px 22px;
@@ -316,29 +346,31 @@ html.t-offen { overflow: hidden; }
 }
 .t-kopf h2 { font-size: 24px; margin: 0; }
 .t-kopf h2:focus { outline: none; }
-.t-zu {
+.t-zu, .t-neben {
   flex: none;
   font: inherit;
   font-weight: 600;
   background: none;
   border: 1px solid #c4a094;
   color: #3A2D2B;
-  padding: 6px 12px;
+  padding: 6px 14px;
   min-height: 44px;
   cursor: pointer;
 }
-.t-zu:hover { border-color: #8A4B55; color: #8A4B55; }
-.t-schritt { margin: 6px 22px 0; color: #6a5a56; font-size: 16px; }
-.t-inhalt { padding: 14px 22px 6px; }
+.t-zu:hover, .t-neben:hover { border-color: #8A4B55; color: #8A4B55; }
+.t-neben:disabled { color: #8a7a76; border-color: #e0d0c8; cursor: default; }
+.t-schritt { margin: 8px 22px 0; color: #6a5a56; font-size: 16px; }
+.t-inhalt { padding: 10px 22px 6px; }
+.t-leise { margin: 0 0 14px; color: #5a4a46; }
 .t-fuss {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  padding: 4px 22px 18px;
+  padding: 6px 22px 18px;
   font-size: 16px;
 }
-#t-zurueck {
+.t-link {
   font: inherit;
   font-weight: 600;
   background: none;
@@ -349,31 +381,24 @@ html.t-offen { overflow: hidden; }
   min-height: 44px;
   cursor: pointer;
 }
+.t-zeile { margin: 6px 0 0; }
+.t-zeile .knopf { margin-right: 18px; }
 
+/* Anliegen: Knöpfe laufen wie Sätze, jede so breit wie ihr Text */
 .anliegen button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  text-align: left;
   font: inherit;
   background: #FDF8F3;
   border: 1px solid #c4a094;
   color: #3A2D2B;
-  padding: 11px 14px;
-  margin: 0 0 8px;
-  min-height: 50px;
+  padding: 9px 16px;
+  margin: 0 8px 10px 0;
+  min-height: 46px;
+  text-align: left;
   cursor: pointer;
 }
-.anliegen button:after { content: "→"; margin-left: 10px; font-weight: 600; }
-.anliegen button:hover { background: #ead6ce; border-color: #8A4B55; color: #8A4B55; }
-.anliegen button:active,
-.anliegen button.aktiv {
-  font-weight: 600;
-  color: #F8F1EA;
-  background: #8A4B55;
-  border-color: #8A4B55;
-}
+.anliegen button:nth-of-type(even) { background: #F6E8E0; }
+.anliegen button.leise { background: none; border-style: dashed; }
+.anliegen button:hover { background: #ead6ce; border-color: #8A4B55; color: #6f3a44; }
 
 .woche { margin: 0 0 10px; }
 .tagspalte { display: inline-block; vertical-align: top; width: 23.5%; margin-right: 1.5%; }
@@ -398,10 +423,11 @@ html.t-offen { overflow: hidden; }
   min-height: 44px;
   cursor: pointer;
 }
-.stunde:hover { background: #ead6ce; border-color: #8A4B55; color: #8A4B55; }
+.stunde:nth-of-type(even) { background: #F6E8E0; }
+.stunde:hover { background: #ead6ce; border-color: #8A4B55; color: #6f3a44; }
 
 .angaben label { display: block; margin: 0 0 12px; }
-.angaben input {
+.angaben input, .angaben textarea {
   display: block;
   width: 100%;
   font: inherit;
@@ -412,99 +438,52 @@ html.t-offen { overflow: hidden; }
   margin-top: 5px;
   padding: 8px 0;
   min-height: 46px;
+  resize: vertical;
 }
 #t-fehler { margin: 0 0 8px; font-weight: 600; color: #7a2a35; min-height: 1.5em; }
-#s4 dt { font-size: 16px; color: #6a5a56; }
-#s4 dd { margin: 0 0 8px; }
-#s4 .knopf { margin-top: 8px; }
+#s5 dt { font-size: 16px; color: #6a5a56; }
+#s5 dd { margin: 0 0 8px; }
+#s5 .knopf { margin-top: 8px; }
 
-.kennen-zeile { margin-top: 4px; }
-
-.termin-ablauf { max-width: 40rem; }
-.buchung { max-width: 36rem; margin-top: 8px; }
-
-.anliegen button {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  text-align: left;
-  font: inherit;
+/* Demo zum Anschauen */
+.d-zeile { margin: 6px 22px 0; font-weight: 600; min-height: 3em; }
+.d-buehne {
+  position: relative;
+  margin: 8px 22px 12px;
+  padding: 16px 16px 12px;
+  min-height: 300px;
   background: #FDF8F3;
+  border: 1px solid #e0cfc6;
+}
+.d-titel { margin: 0 0 14px; font-size: 20px; font-weight: 600; }
+.d-neu { color: #8A4B55; }
+.d-knopf {
+  display: inline-block;
+  background: #F6E8E0;
   border: 1px solid #c4a094;
-  color: #3A2D2B;
-  padding: 11px 14px;
-  margin: 0 0 8px;
-  min-height: 48px;
-  cursor: pointer;
+  padding: 9px 16px;
+  margin: 0 8px 10px 0;
 }
-.anliegen button:after { content: "→"; margin-left: 10px; font-weight: 600; }
-.anliegen button:hover { background: #ead6ce; border-color: #8A4B55; color: #8A4B55; }
-.anliegen button:active,
-.anliegen button.aktiv {
-  font-weight: 600;
-  color: #F8F1EA;
-  background: #8A4B55;
-  border-color: #8A4B55;
+.d-knopf.gedrueckt { background: #8A4B55; border-color: #8A4B55; color: #F8F1EA; font-weight: 600; }
+.d-feld { margin: 0 0 12px; }
+.d-label { display: block; font-size: 16px; color: #6a5a56; }
+.d-text { display: block; min-height: 34px; padding: 5px 0; border-bottom: 1px solid #3A2D2B; }
+.d-ok { margin: 0; }
+.d-zeiger {
+  position: absolute;
+  left: -40px;
+  top: 10px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid #8A4B55;
+  border-radius: 50%;
+  background: rgba(138, 75, 85, .25);
+  z-index: 2;
+  transition: left .7s, top .7s;
 }
-
-.anruf-hinweis { margin: 4px 0 0; font-size: 16px; }
-
-.woche { overflow-x: auto; margin: 6px 0 14px; }
-.tagspalte { display: inline-block; vertical-align: top; width: 7.2rem; margin-right: 12px; }
-.tagspalte strong {
-  display: block;
-  margin-bottom: 6px;
-  padding-bottom: 6px;
-  border-bottom: 1px solid #3A2D2B;
-}
-.stunde {
-  display: block;
-  width: 100%;
-  font: inherit;
-  text-align: left;
-  background: #FDF8F3;
-  border: 1px solid #c4a094;
-  color: #3A2D2B;
-  padding: 8px 10px;
-  margin: 0 0 6px;
-  min-height: 40px;
-  cursor: pointer;
-}
-.stunde:hover { border-color: #8A4B55; color: #8A4B55; }
-.stunde.aktiv { background: #8A4B55; border-color: #8A4B55; color: #F8F1EA; font-weight: 600; }
-
-.angaben label { display: block; margin: 0 0 12px; }
-.angaben input {
-  display: block;
-  width: 100%;
-  font: inherit;
-  color: #3A2D2B;
-  background: transparent;
-  border: 0;
-  border-bottom: 1px solid #3A2D2B;
-  margin-top: 5px;
-  padding: 8px 0;
-  min-height: 46px;
-}
-.senden-zeile { margin-top: 8px; }
-.senden {
-  font: inherit;
-  font-weight: 600;
-  background: #8A4B55;
-  color: #F8F1EA;
-  border: 0;
-  padding: 12px 20px;
-  min-height: 50px;
-  margin-right: 14px;
-  cursor: pointer;
-}
-.senden:hover { background: #3A2D2B; }
-.demo-hinweis { display: inline; font-size: 16px; color: #6a5a56; }
-.ok { margin-top: 22px; padding-top: 16px; border-top: 1px solid #3A2D2B; }
-.ok h3 { font-size: 22px; }
-.ok dt { font-size: 16px; color: #6a5a56; }
-.ok dd { margin: 0 0 8px; }
+#demo-fenster.ruhig .d-zeiger { display: none; }
+.d-steuerung { padding: 0 22px 6px; }
+.d-steuerung .t-neben, .d-steuerung .knopf { margin-right: 12px; margin-bottom: 8px; }
 
 .kennen-zeile {
   display: flex;
@@ -552,6 +531,17 @@ html.t-offen { overflow: hidden; }
 .unten p { margin: 0 0 8px; max-width: 60rem; }
 .unten a { color: #3A2D2B; }
 .bild-hinweis { color: #5a4a46; }
+.unten .gruss { margin: 0 0 12px; font-size: 20px; }
+.kontakt-link {
+  display: inline-block;
+  padding: 11px 18px;
+  min-height: 46px;
+  border: 1px solid #8A4B55;
+  color: #6f3a44;
+  font-weight: 600;
+  text-decoration: none;
+}
+.kontakt-link:hover { background: #ead6ce; }
 
 #hinweis {
   position: fixed;
@@ -577,13 +567,16 @@ body.kontrast .streifen-hell,
 body.kontrast .streifen-termin,
 body.kontrast .demo-kasten,
 body.kontrast #termin-fenster,
+body.kontrast #demo-fenster,
+body.kontrast .d-buehne,
 body.kontrast .kartenplatz { background: #fff; color: #111; }
-body.kontrast .saetze b { color: #111; }
+body.kontrast .gruss, body.kontrast .anliegen-text b { color: #111; }
+body.kontrast .gruss-band { background: #fff; border-color: #111; }
 body.kontrast a { color: #6B1F2C; }
 body.kontrast .knopf,
 body.kontrast .senden,
 body.kontrast .oben-rechts .knopf,
-body.kontrast .anliegen button.aktiv,
+body.kontrast .d-knopf.gedrueckt,
 body.kontrast .stunde.aktiv,
 body.kontrast #darstellung-feld button.an { background: #111; color: #fff; border-color: #111; }
 body.kontrast .darstellung-auf,
@@ -593,6 +586,7 @@ body.kontrast #darstellung-feld button {
   border-color: #111;
   color: #111;
 }
+body.wenig-bewegung .d-zeiger { transition: none; }
 body.schrift-gross { font-size: 21px; }
 body.schrift-sehr { font-size: 24px; }
 
@@ -662,10 +656,14 @@ body.schrift-sehr { font-size: 24px; }
   .demo-kasten h2 { font-size: 22px; }
   .knopf-gross { font-size: 18px; width: 100%; }
   .tagspalte { width: 48.5%; margin-right: 1.5%; }
-  #termin-fenster { width: 100%; max-width: 100%; height: 100%; max-height: 100%; }
-  .t-demo, .t-kopf, .t-inhalt, .t-fuss { padding-left: 16px; padding-right: 16px; }
-  .t-schritt { margin-left: 16px; margin-right: 16px; }
+  #termin-fenster, #demo-fenster { width: 100%; max-width: 100%; height: 100%; max-height: 100%; }
+  .t-demo, .t-kopf, .t-inhalt, .t-fuss, .d-steuerung { padding-left: 16px; padding-right: 16px; }
+  .t-schritt, .d-zeile { margin-left: 16px; margin-right: 16px; }
+  .d-buehne { margin-left: 16px; margin-right: 16px; min-height: 280px; }
   .t-kopf h2 { font-size: 21px; }
+  .gruss { font-size: 20px; }
+  .gruss-band .gruss span { margin-bottom: 2px; }
+  .kontakt-link { display: block; text-align: center; }
 }
 
 body.ohne-hinweis .demo-hinweis { display: none; }

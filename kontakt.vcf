@@ -1,0 +1,10 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Osseiran;Ihsan;;Dr.;
+FN:Praxis Dr. Ihsan Osseiran
+ORG:Praxis Dr. Ihsan Osseiran
+TITLE:Frauenarzt
+TEL;TYPE=WORK,VOICE:+49 203 69029
+ADR;TYPE=WORK:;;Wanheimer Straße 72;Duisburg;;47053;Deutschland
+URL:https://amaeding80.github.io/frauenarzt-osseiran-entwurf/
+END:VCARD

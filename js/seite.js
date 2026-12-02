@@ -76,36 +76,46 @@ document.querySelectorAll('a[href="#"]').forEach(function (a) {
   }
 })
 
-// Termin-Demo als Fenster, sendet nichts
+// Termin zum Ausprobieren, als Fenster, sendet nichts
 var fenster = document.getElementById('termin-fenster')
 var grund = '', zeitText = '', schritt = 1
 var woche = document.getElementById('woche')
-var titel = ['Worum geht es bei Ihnen?', 'Welcher Tag und welche Uhrzeit passt?', 'Name und Telefon', 'Ihr Termin ist vorgemerkt']
+var titel = [
+  'Schön, dass Sie da sind. Worum geht es?',
+  'Wann passt es Ihnen am besten?',
+  'Wie dürfen wir Sie ansprechen?',
+  'Wenn Sie mögen: ein paar Angaben vorab',
+  'Danke, wir haben Sie vorgemerkt'
+]
+
+function fensterOeffnen(f) {
+  if (f.showModal) f.showModal()
+  else f.setAttribute('open', '')
+  document.documentElement.classList.add('t-offen')
+}
 
 function schrittZeigen(n) {
   schritt = n
-  for (var i = 1; i <= 4; i++) document.getElementById('s' + i).hidden = (i !== n)
+  for (var i = 1; i <= 5; i++) document.getElementById('s' + i).hidden = (i !== n)
   document.getElementById('termin-titel').textContent = titel[n - 1]
-  document.getElementById('t-schritt').textContent = n < 4 ? 'Schritt ' + n + ' von 3' : 'Fertig'
-  document.getElementById('t-schritt').hidden = (n === 4)
-  document.getElementById('t-zurueck').hidden = (n === 1 || n === 4)
+  document.getElementById('t-schritt').textContent = 'Schritt ' + n + ' von 4'
+  document.getElementById('t-schritt').hidden = (n === 5)
+  document.getElementById('t-zurueck').hidden = (n === 1 || n === 5)
   document.getElementById('t-fehler').textContent = ''
   fenster.scrollTop = 0
   document.getElementById('termin-titel').focus()
 }
 
-function fensterAuf() {
+function terminAuf() {
   grund = ''
   zeitText = ''
-  fenster.querySelectorAll('#s1 button').forEach(function (x) { x.className = '' })
+  fenster.querySelectorAll('input, textarea').forEach(function (x) { x.value = '' })
   schrittZeigen(1)
-  if (fenster.showModal) fenster.showModal()
-  else fenster.setAttribute('open', '')
-  document.documentElement.classList.add('t-offen')
+  fensterOeffnen(fenster)
 }
 
 if (fenster) {
-  document.querySelectorAll('.termin-auf').forEach(function (b) { b.onclick = fensterAuf })
+  document.querySelectorAll('.termin-auf').forEach(function (b) { b.onclick = terminAuf })
   fenster.querySelectorAll('.t-zu').forEach(function (b) {
     b.onclick = function () { fenster.close() }
   })
@@ -117,26 +127,41 @@ if (fenster) {
 
   fenster.querySelectorAll('#s1 button').forEach(function (b) {
     b.onclick = function () {
-      b.className = 'aktiv'
       grund = b.getAttribute('data-grund')
       kalenderBauen()
       schrittZeigen(2)
     }
   })
 
-  document.getElementById('senden').onclick = function () {
+  document.getElementById('weiter-3').onclick = function () {
     var name = document.getElementById('name').value.trim()
     var tel = document.getElementById('telefon').value.trim()
     if (!name || !tel) {
-      document.getElementById('t-fehler').textContent = 'Bitte tragen Sie Name und Telefon ein.'
+      document.getElementById('t-fehler').textContent = 'Wir brauchen nur Ihren Namen und eine Telefonnummer.'
       document.getElementById(name ? 'telefon' : 'name').focus()
       return
     }
-    document.getElementById('ok-grund').textContent = grund
-    document.getElementById('ok-zeit').textContent = zeitText
-    document.getElementById('ok-wer').textContent = name + ', ' + tel
     schrittZeigen(4)
   }
+
+  document.getElementById('senden').onclick = function () { fertigMelden(true) }
+  document.getElementById('ueberspringen').onclick = function () { fertigMelden(false) }
+}
+
+function fertigMelden(mitAngaben) {
+  var name = document.getElementById('name').value.trim()
+  var tel = document.getElementById('telefon').value.trim()
+  var ausgefuellt = false
+  fenster.querySelectorAll('#s4 input, #s4 textarea').forEach(function (x) {
+    if (x.value.trim()) ausgefuellt = true
+  })
+  document.getElementById('ok-grund').textContent = grund
+  document.getElementById('ok-zeit').textContent = zeitText
+  document.getElementById('ok-wer').textContent = name + ', ' + tel
+  document.getElementById('ok-angaben').textContent = (mitAngaben && ausgefuellt)
+    ? 'Sind bei uns angekommen.'
+    : 'Keine, das besprechen wir gern im Gespräch.'
+  schrittZeigen(5)
 }
 
 function kalenderBauen() {
@@ -180,6 +205,166 @@ function kalenderBauen() {
     })
     woche.appendChild(spalte)
   })
+}
+
+// Demo zum Anschauen: läuft von selbst, mit Pause und Wiederholen
+var demoFenster = document.getElementById('demo-fenster')
+var aufgaben = [], pos = 0, laeuft = false, uhr2
+var dStand = 1
+var dZeilen = [
+  '1. Die Patientin wählt ihr Anliegen.',
+  '2. Sie wählt Tag und Uhrzeit.',
+  '3. Sie trägt Name und Telefon ein.',
+  '4. Neu: Sie füllt den Anamnesebogen online aus, in Ruhe und wenn sie möchte.',
+  '5. Sie sieht die Bestätigung. In der Praxis liegt dann schon alles vor.'
+]
+
+function dFinden(wahl) { return demoFenster.querySelector(wahl) }
+
+function dPanel(n) {
+  dStand = n
+  for (var i = 1; i <= 5; i++) dFinden('#dm' + i).hidden = (i !== n)
+  document.getElementById('d-zeile').textContent = dZeilen[n - 1]
+  document.getElementById('d-zaehler').textContent = 'Schritt ' + n + ' von 5'
+}
+
+// Zeiger zu einem Knopf oder Feld schieben
+function dHin(wahl) {
+  var ziel = dFinden(wahl)
+  var buehne = document.getElementById('d-buehne').getBoundingClientRect()
+  var r = ziel.getBoundingClientRect()
+  var z = document.getElementById('d-zeiger')
+  z.style.left = (r.left - buehne.left + Math.min(r.width * 0.6, 120) - 12) + 'px'
+  z.style.top = (r.top - buehne.top + r.height * 0.5 - 12) + 'px'
+}
+
+function dDruecken(wahl) { dFinden(wahl).classList.add('gedrueckt') }
+
+function dLeeren() {
+  demoFenster.querySelectorAll('.d-text').forEach(function (t) { t.textContent = '' })
+  demoFenster.querySelectorAll('.gedrueckt').forEach(function (t) { t.classList.remove('gedrueckt') })
+  document.getElementById('d-zeiger').style.left = '-40px'
+  document.getElementById('d-zeiger').style.top = '10px'
+}
+
+function ablaufBauen() {
+  aufgaben = []
+  function plus(warte, tat) { aufgaben.push({ warte: warte, tat: tat }) }
+  function hin(wahl) { plus(1000, function () { dHin(wahl) }) }
+  function druck(wahl) { plus(900, function () { dDruecken(wahl) }) }
+  function tippen(wahl) {
+    var text = dFinden(wahl + ' .d-text').getAttribute('data-text')
+    hin(wahl)
+    for (var i = 1; i <= text.length; i++) {
+      (function (n) {
+        plus(n === 1 ? 600 : 60, function () { dFinden(wahl + ' .d-text').textContent = text.slice(0, n) })
+      })(i)
+    }
+  }
+  plus(400, function () { dPanel(1) })
+  hin('#dm1 .erste'); druck('#dm1 .erste')
+  plus(1100, function () { dPanel(2) })
+  hin('#dm2 .zweite'); druck('#dm2 .zweite')
+  plus(1100, function () { dPanel(3) })
+  tippen('#dm3 .f1'); tippen('#dm3 .f2')
+  hin('#dm3 .d-weiter'); druck('#dm3 .d-weiter')
+  plus(1100, function () { dPanel(4) })
+  tippen('#dm4 .f1'); tippen('#dm4 .f2'); tippen('#dm4 .f3'); tippen('#dm4 .f4')
+  hin('#dm4 .d-weiter'); druck('#dm4 .d-weiter')
+  plus(1100, function () { dPanel(5) })
+  plus(2500, function () {
+    document.getElementById('d-zeile').textContent = 'Ende der Demo. Sie können sie noch einmal ansehen.'
+    document.getElementById('d-pause').disabled = true
+  })
+}
+
+function weiterSpielen() {
+  if (!laeuft || pos >= aufgaben.length) return
+  var a = aufgaben[pos]
+  uhr2 = setTimeout(function () {
+    a.tat()
+    pos++
+    weiterSpielen()
+  }, a.warte)
+}
+
+function pauseSchalten() {
+  var knopf = document.getElementById('d-pause')
+  if (laeuft) {
+    laeuft = false
+    clearTimeout(uhr2)
+    knopf.textContent = 'Weiter'
+  } else {
+    laeuft = true
+    knopf.textContent = 'Pause'
+    weiterSpielen()
+  }
+}
+
+function nochmal() {
+  clearTimeout(uhr2)
+  dLeeren()
+  document.getElementById('d-pause').disabled = false
+  document.getElementById('d-pause').textContent = 'Pause'
+  ablaufBauen()
+  pos = 0
+  laeuft = true
+  weiterSpielen()
+}
+
+// Wer weniger Bewegung möchte, bekommt die Schritte ohne Ablauf zum Weiterklicken
+function ohneBewegung() {
+  var system = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  return system || document.body.classList.contains('wenig-bewegung')
+}
+
+function dStatisch(n) {
+  dPanel(n)
+  document.getElementById('d-zurueck').hidden = (n === 1)
+  document.getElementById('d-weiter').hidden = (n === 5)
+  document.getElementById('d-zeile').textContent = n === 5 ? dZeilen[4] : dZeilen[n - 1]
+}
+
+function demoAuf() {
+  clearTimeout(uhr2)
+  laeuft = false
+  dLeeren()
+  var ruhig = ohneBewegung()
+  demoFenster.className = ruhig ? 'ruhig' : ''
+  document.getElementById('d-an').hidden = ruhig
+  document.getElementById('d-ruhig').hidden = !ruhig
+  fensterOeffnen(demoFenster)
+  document.getElementById('demo-titel').focus()
+  if (ruhig) {
+    // alles schon ausgefüllt, kein Zeiger
+    demoFenster.querySelectorAll('.d-text').forEach(function (t) { t.textContent = t.getAttribute('data-text') })
+    demoFenster.querySelectorAll('.erste, .zweite').forEach(function (k) { k.classList.add('gedrueckt') })
+    dStatisch(1)
+  } else {
+    document.getElementById('d-pause').disabled = false
+    document.getElementById('d-pause').textContent = 'Pause'
+    ablaufBauen()
+    pos = 0
+    laeuft = true
+    weiterSpielen()
+  }
+}
+
+if (demoFenster) {
+  document.querySelectorAll('.demo-auf').forEach(function (b) { b.onclick = demoAuf })
+  demoFenster.querySelectorAll('.t-zu').forEach(function (b) {
+    b.onclick = function () { demoFenster.close() }
+  })
+  demoFenster.onclick = function (e) { if (e.target === demoFenster) demoFenster.close() }
+  demoFenster.onclose = function () {
+    clearTimeout(uhr2)
+    laeuft = false
+    document.documentElement.classList.remove('t-offen')
+  }
+  document.getElementById('d-pause').onclick = pauseSchalten
+  document.getElementById('d-nochmal').onclick = nochmal
+  document.getElementById('d-zurueck').onclick = function () { dStatisch(dStand - 1) }
+  document.getElementById('d-weiter').onclick = function () { dStatisch(dStand + 1) }
 }
 
 // Menü auf dem Handy
