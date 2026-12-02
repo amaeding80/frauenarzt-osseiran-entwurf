@@ -512,51 +512,12 @@ html.t-offen { overflow: hidden; }
   object-position: center 32%;
 }
 
-.schluss-zeile .wisch-reihe {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 40px;
-  overflow: visible;
+.schluss-zeile {
+  display: flex;
+  gap: 40px;
 }
-#zeiten-karte { grid-column: 1; grid-row: 1; }
-#sprachen-karte { grid-column: 1; grid-row: 2; }
-#anfahrt { grid-column: 2; grid-row: 1 / 3; }
-.ort-spalte { min-width: 0; }
+.ort-spalte { flex: 1; min-width: 0; }
 .sprachen-kopf { margin-top: 22px; }
-
-/* Wischknopf nur auf dem Handy */
-.wisch-knopf { display: none; }
-
-/* Vertrauenspunkte im Hero, auf großen Schirmen als zwei Sätze hintereinander */
-.auftakt-punkte .wisch-reihe { overflow: visible; }
-.auftakt-punkte .wisch-karte {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #5a4a46;
-  font-size: 17px;
-}
-.auftakt-punkte { margin: 18px 0 0; max-width: 34rem; }
-
-/* Willkommen-Band: auf großen Schirmen eine Zeile, wie zuvor */
-#gruss-reihe { text-align: center; overflow: visible; }
-#gruss-reihe .gruss-karte {
-  display: inline;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #6f3a44;
-  font-size: 24px;
-  line-height: 1.5;
-}
-#gruss-reihe .gruss-karte + .gruss-karte:before {
-  content: "·";
-  margin: 0 .6em;
-  color: #b07a82;
-}
 .sprachsaetze { list-style: none; margin: 0; padding: 0; }
 .sprachsaetze li { margin: 0 0 8px; }
 
@@ -671,10 +632,7 @@ body.schrift-sehr { font-size: 24px; }
   .auftakt-bild { width: 300px; }
   .auftakt-bild img { height: 460px; }
   .anliegen-bild { width: 32%; }
-  .kennen-zeile { display: block; }
-  .schluss-zeile .wisch-reihe { display: block; overflow: visible; }
-  #zeiten-karte, #sprachen-karte, #anfahrt { width: auto; }
-
+  .kennen-zeile, .schluss-zeile { display: block; }
   .kennen-bild { margin-top: 16px; }
   .kennen-bild img { height: 260px; }
   .ort-spalte { margin-top: 22px; }
@@ -726,137 +684,8 @@ body.schrift-sehr { font-size: 24px; }
   .kontakt-link { display: block; text-align: center; }
 }
 
-
-/* Handy: Bild und Text nicht nur untereinander, plus Wischreihen */
+/* Barrierefrei-Knopf auf dem Handy: nur das Symbol, näher am Rand */
 @media (max-width: 700px) {
-  /* Hero: Überschrift über die Breite, Pflanze hochkant daneben */
-  .auftakt-zeile { display: block; position: relative; }
-  .satz h1, .unterzeile { padding-right: 126px; }
-  .auftakt-bild {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 112px;
-    margin: 0;
-  }
-  .auftakt-bild img {
-    width: 112px;
-    height: 200px;
-    object-fit: cover;
-    object-position: center top;
-  }
-  .auftakt h1 { font-size: 30px; }
-  .auftakt-bild img {
-    width: 112px;
-    height: 180px;
-    object-fit: cover;
-    object-position: center top;
-  }
-
-  /* Schwangerschaft: Bildstreifen, Textkarte schiebt sich darüber */
-  .anliegen-zeile { display: block; }
-  .anliegen-bild { width: auto; margin: 0; }
-  .anliegen-bild img { height: 230px; min-height: 0; width: 100%; object-position: 30% 20%; }
-  .anliegen-text {
-    margin-top: -56px;
-    position: relative;
-    background: #FDF8F3;
-    padding: 16px 14px 4px;
-  }
-
-  /* Vorstellung: kleines hochkantes Bild links neben dem Text */
-  .kennen-zeile {
-    display: grid;
-    grid-template-columns: 92px 1fr;
-    gap: 0 14px;
-    align-items: start;
-    overflow: visible;
-  }
-  .kennen-bild { grid-column: 1; grid-row: 1; width: 92px; margin: 0; }
-  .kennen-bild img {
-    width: 92px;
-    height: 118px;
-    object-fit: cover;
-    object-position: center 32%;
-  }
-  .kennen-text { grid-column: 2; grid-row: 1; min-width: 0; }
-  .kennen-text h2 { margin-top: 0; }
-
-  /* Zeiten in der Wischkarte umbrechen, nichts abschneiden */
-  .wisch-karte .zeiten dt { float: none; width: auto; }
-  .wisch-karte .zeiten dd { margin-left: 0; }
-  .wisch-karte { overflow-wrap: break-word; }
-  #zeiten-karte, #sprachen-karte, #anfahrt,
-  #gruss-reihe .gruss-karte,
-  .auftakt-punkte .wisch-karte {
-    flex: 0 0 82%;
-    width: 82%;
-    max-width: 82%;
-    min-width: 0;
-  }
-
-
-  /* Wischreihen: Karten zur Seite, Knöpfe Wischen und Zurück.
-     Selektoren bewusst so stark, dass overflow:visible von oben nicht gewinnt. */
-  .wisch-ort { min-width: 0; max-width: 100%; }
-  .wisch-ort .wisch-reihe,
-  .schluss-zeile .wisch-reihe,
-  .auftakt-punkte .wisch-reihe,
-  #gruss-reihe {
-    display: flex;
-    gap: 12px;
-    width: 100%;
-    max-width: 100%;
-    min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x mandatory;
-  }
-  .wisch-reihe:focus { outline: 3px solid #3A2D2B; outline-offset: 2px; }
-  .wisch-karte, #gruss-reihe .gruss-karte, .auftakt-punkte .wisch-karte, .ort-spalte.wisch-karte {
-    display: block;
-    flex: none;
-    width: 82%;
-    box-sizing: border-box;
-    scroll-snap-align: start;
-    background: #FDF8F3;
-    border: 1px solid #e0cfc6;
-    padding: 16px 16px 14px;
-    margin: 0;
-    color: #3A2D2B;
-    font-size: inherit;
-    line-height: 1.5;
-  }
-  #gruss-reihe .gruss-karte + .gruss-karte:before { content: none; margin: 0; }
-  #gruss-reihe { text-align: left; }
-  #gruss-reihe .gruss-karte {
-    font-size: 26px;
-    color: #6f3a44;
-    text-align: center;
-    padding: 22px 16px;
-  }
-  #sprachen-karte .sprachen-kopf { margin-top: 0; }
-  .wisch-knopf {
-    display: inline-block;
-    font: inherit;
-    font-weight: 600;
-    background: none;
-    border: 1px solid #8A4B55;
-    color: #6f3a44;
-    padding: 8px 16px;
-    min-height: 44px;
-    margin-top: 10px;
-    cursor: pointer;
-  }
-  .wisch-knopf:hover { background: #ead6ce; }
-  body.wenig-bewegung .wisch-reihe { scroll-behavior: auto; }
-  body.kontrast .wisch-karte,
-  body.kontrast #gruss-reihe .gruss-karte,
-  body.kontrast .anliegen-text { background: #fff; border-color: #111; color: #111; }
-  body.kontrast .wisch-knopf { border-color: #111; color: #111; }
-
-  /* Barrierefrei-Knopf: nur das Symbol, näher am Rand */
   .barriere-leiste { top: 44%; }
   .darstellung-auf {
     min-width: 44px;
