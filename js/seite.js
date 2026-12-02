@@ -3,13 +3,17 @@ if (location.search.indexOf('ohne=1') > -1) document.body.classList.add('ohne-hi
 
 // Darstellung merkt der Browser
 var feld = document.getElementById('darstellung-feld')
-var auf = document.getElementById('darstellung-auf')
-if (auf) {
-  auf.onclick = function () {
-    var zu = !feld.hidden
-    feld.hidden = zu
-    auf.setAttribute('aria-expanded', zu ? 'false' : 'true')
+var aufKnoepfe = document.querySelectorAll('.darstellung-auf')
+function darstellungSchalten() {
+  var zu = !feld.hidden
+  feld.hidden = zu
+  for (var i = 0; i < aufKnoepfe.length; i++) {
+    aufKnoepfe[i].setAttribute('aria-expanded', zu ? 'false' : 'true')
   }
+  if (!zu) feld.scrollIntoView({ block: 'nearest' })
+}
+for (var i = 0; i < aufKnoepfe.length; i++) {
+  aufKnoepfe[i].onclick = darstellungSchalten
 }
 function merken() {
   localStorage.setItem('darstellung', JSON.stringify({
@@ -89,8 +93,7 @@ if (anliegen) {
       kalender.hidden = false
       angaben.hidden = true
       if (ok) ok.hidden = true
-      var ruhig = document.body.classList.contains('wenig-bewegung') || window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      kalender.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' })
+      kalender.scrollIntoView({ block: 'start' })
     }
   })
 }
@@ -154,16 +157,8 @@ if (senden) {
     document.getElementById('ok-zeit').textContent = zeitText
     document.getElementById('ok-wer').textContent = name + ', ' + tel
     ok.hidden = false
-    var ruhig = document.body.classList.contains('wenig-bewegung') || window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    ok.scrollIntoView({ behavior: ruhig ? 'auto' : 'smooth', block: 'start' })
+      ok.scrollIntoView({ block: 'start' })
     ok.focus()
   }
 }
 
-// Bilder: kein Rechtsklick, kein Ziehen
-document.addEventListener('contextmenu', function (e) {
-  if (e.target.closest && e.target.closest('img')) e.preventDefault()
-})
-document.addEventListener('dragstart', function (e) {
-  if (e.target.closest && e.target.closest('img')) e.preventDefault()
-})
